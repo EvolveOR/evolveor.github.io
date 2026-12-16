@@ -331,3 +331,31 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
   .with-bounds .details dl { grid-template-columns:1fr; font-size:.8rem }
   .with-bounds .details dt { margin-top:6px; font-weight:600 }
 }
+
+/* Keep the proven-optimal badge and its download together on narrow screens. */
+.catalog-heading { flex-wrap:wrap; align-items:center }
+#exact-filter { font-size:.83rem; font-weight:600; background:white; color:#205990; border:1px solid #b6cee4; border-radius:8px; padding:.42rem .68rem }
+#exact-filter b:not([hidden]) { display:inline-block; margin-left:.24rem; padding:.05em .48em; background:#e2f0ff; color:#154f88; border-radius:5px; font-variant-numeric:tabular-nums }
+#exact-filter:hover { border-color:#205990; background:#f0f7ff }
+#exact-filter[aria-pressed=true] { color:white; background:#205990; border-color:#205990 }
+#exact-note { color:var(--muted); font-size:.86rem; margin:0 0 16px }
+.primal-file { display:flex; gap:.42em; align-items:center; width:fit-content; color:#145da4; font:600 .77rem/1.5 system-ui,sans-serif; white-space:nowrap; min-height:26px }
+.primal-file::before { content:""; width:13px; height:14px; background:currentColor; clip-path:polygon(44% 0,56% 0,56% 53%,78% 32%,87% 41%,50% 76%,13% 41%,22% 32%,44% 53%,44% 0,0 0,0 77%,12% 77%,12% 89%,88% 89%,88% 77%,100% 77%,100% 100%,0 100%,0 0) }
+.primal-file:hover span { text-decoration:underline; text-underline-offset:3px }
+.primal-file small { font-size:.7rem; font-weight:400; color:var(--muted) }
+.instance-name .optimal-actions { display:inline-flex; align-items:center; gap:6px; margin-top:5px; white-space:nowrap }
+.instance-name .optimal-actions .result-tag { margin:0 }
+.optimal-actions .primal-file { padding:1px 5px; min-height:25px; border:1px solid #c8dff4; background:white; border-radius:5px; gap:4px; font-size:.73rem }
+.optimal-actions .primal-file:hover { background:#eff7ff; border-color:#74a6d4 }
+.optimal-actions .primal-file::before { width:12px; height:12px }
+@media(min-width:681px) and (max-width:900px) {
+  #results-table.with-bounds .instance-name { min-width:148px }
+}
+@media(max-width:680px) {
+  .catalog-heading { justify-content:space-between }
+  .catalog .fields .search { width:100%; max-width:100% }
+  .catalog .fields .search input { width:100% }
+  #exact-filter, .primal-file { min-height:36px }
+  .instance-name .optimal-actions { margin-top:0 }
+  .optimal-actions .primal-file { min-height:30px; padding:2px 8px }
+}

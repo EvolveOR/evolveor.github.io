@@ -278,8 +278,35 @@ const query = {
   open: params.get("instance") || ""
 };
 const pageSize = 16;
+const assignments = snapshot.optimalSolutions || {};
+const exactCount = Object.keys(assignments).length;
+const exactFilter = $("exact-filter");
+function assignmentFor(r) {
+  const p = progressFor(r);
+  return p?.status === "optimal" && p.gap === "0" && p.primal === p.dual ? assignments[r.name] : null;
+}
+function assignmentLink(r, file, compact = false) {
+  const filename = r.name + "." + file.format;
+  const bytes = file.bytes;
+  const size = bytes < 1024 ? bytes + " B" : bytes < 1048576
+    ? (bytes / 1024).toFixed(1) + " KiB" : (bytes / 1048576).toFixed(1) + " MiB";
+  const link = el("a", null, "primal-file");
+  link.href = new URL("solutions/miplib/" + encodeURIComponent(filename), siteRoot);
+  link.download = filename;
+  // Browsers may ignore download for local files. Keep the offline catalogue open.
+  if (location.protocol === "file:") {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
+  link.title = "Download optimal solution · " + filename + " · " + size;
+  link.setAttribute("aria-label", "Download optimal solution for " + r.name + " (" + file.format + ", " + size + ")");
+  link.append(el("span", (compact ? "." : "Download .") + file.format));
+  if (!compact) link.append(el("small", size));
+  return link;
+}
 const mipFilters = {
   "mip-optimal": ["Optimal", p => p.status === "optimal"],
+  "mip-exact": ["Exact solutions", (_, r) => !!assignmentFor(r)],
   "mip-infeasible": ["Infeasible", p => p.status === "infeasible"],
   "mip-tolerant": ["Primal gains · 10⁻⁵", p => p.toleranceGain],
   "mip-primal": ["Primal gains · 0", p => p.primalGain],
@@ -291,6 +318,7 @@ mipOptions.label = "MIPLIB results";
 if (hasMipMap) {
   $("status").firstElementChild.textContent = "All results";
   for (const [value, [label]] of Object.entries(mipFilters)) {
+    if (value === "mip-exact" && !exactCount) continue;
     mipOptions.append(new Option(label, value));
   }
   $("status").append(mipOptions);
@@ -334,6 +362,11 @@ for (const family of ["all", ...families]) {
   $("families").append(button);
 }
 $("search").oninput = e => change({ keyword: e.target.value });
+exactFilter.querySelector("b").textContent = exactCount;
+exactFilter.onclick = () => {
+  $("search").value = "";
+  change({ status: query.status === "mip-exact" ? "all" : "mip-exact", keyword: "" });
+};
 $("status").onchange = e => change({ status: e.target.value });
 $("ranking").onchange = e => change({ ranking: e.target.value });
 $("prev").onclick = () => change({ page: query.page - 1 });
@@ -363,6 +396,8 @@ function details(r) {
     }
     if (progress.status === "optimal") {
       pair("Optimal", "Relative gap " + progress.gap + " (below 10⁻⁶). Only zero-tolerance bounds are used.");
+      const file = assignmentFor(r);
+      if (file) pair("Optimal solution", assignmentLink(r, file));
     } else if (progress.status === "infeasible") {
       pair("Infeasible", "Infeasibility proved on the original model at zero tolerance.");
     }
@@ -456,7 +491,14 @@ function instanceCell(r, open, progress) {
     const badge = el("span", optimal ? "Optimal" : "Infeasible", "result-tag " + progress.status);
     badge.title = optimal ? "Zero-tolerance primal and dual · Gap " + progress.gap +
       " < 10⁻⁶" : "Infeasible on the original model at zero tolerance";
-    name.append(badge);
+    const file = assignmentFor(r);
+    if (file) {
+      const actions = el("div", null, "optimal-actions");
+      actions.append(badge, assignmentLink(r, file, true));
+      name.append(actions);
+    } else {
+      name.append(badge);
+    }
   }
   if (r.miplibCollection?.collected) {
     const status = r.miplibCollection;
@@ -577,6 +619,13 @@ function render() {
   $("ranking").value = query.ranking;
   mipOptions.hidden = !showBounds();
   if (!showBounds() && mipFilters[query.status]) query.status = $("status").value = "all";
+  const exact = query.status === "mip-exact";
+  exactFilter.hidden = !showBounds() || !exactCount;
+  exactFilter.setAttribute("aria-pressed", String(exact));
+  exactFilter.querySelector("span").textContent = exact ? "Clear filter" : "View exact solutions";
+  exactFilter.querySelector("b").hidden = exact;
+  $("exact-note").hidden = !exact;
+  $("status").value = query.status;
   $("results-table").classList.toggle("with-bounds", showBounds());
   $("result-heading").textContent = showBounds() ? "Our result" : "Our breakthrough";
   for (const b of $("families").children) b.setAttribute("aria-pressed", String(b.dataset.family === query.family));
@@ -584,7 +633,7 @@ function render() {
   const [which, target] = query.status.split("-");
   const matches = rows.filter(r => {
     if ((query.family !== "all" && query.family !== r.family) || !r.name.toLowerCase().includes(keyword)) return false;
-    if (which === "mip") return progressFor(r) && mipFilters[query.status][1](progressFor(r));
+    if (which === "mip") return progressFor(r) && mipFilters[query.status][1](progressFor(r), r);
     return which === "all" || (hasBreakthrough(r) && r[which + "Relation"] === target);
   });
   matches.sort((a, b) => CatalogOrder.compare(a, b, query.family, query.ranking, snapshot.miplibProgress));
@@ -593,7 +642,7 @@ function render() {
   if (showBounds()) $("ranking-fixed").textContent = "Optimal → Infeasible → Others";
   const priority = showBounds() ? "Optimal first, then Infeasible, then all other instances. " : "";
   const gainBasis = query.ranking === "package" ? "package BKS" : "newest public BKS";
-  $("sort-description").textContent = priority + (query.family === "miplib"
+  $("sort-description").textContent = (exact ? "" : priority) + (query.family === "miplib"
     ? "Within each group, instances that beat the public BKS come first, followed by ties and package-only gains. MIPLIB standing and relative gain break ties."
     : (showBounds() ? "Each group is ranked by " : "Ranked by ") + "relative gain over " + gainBasis + ", highest first.");
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
