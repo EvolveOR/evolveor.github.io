@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>180 Breakthroughs: 4 New Results and 6 Better Solutions | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.1</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>180 Breakthroughs: 4 New Results and 6 Better Solutions</h1>
+<p><strong>December 10, 2026</strong></p>
+<blockquote>
+<p>EvolveOR adds <strong>4 new package-BKS breakthroughs</strong> and <strong>6 improved solutions</strong> across <strong>MIPLIB, CVRP and JSP</strong>, bringing the current total to <strong>180 instances</strong>. The largest advance cuts our previous objective on <code>neos-3754224-navua</code> by <strong>17.81%</strong>.</p>
+</blockquote>
+<h2>Breaking New Ground</h2>
+<p>Four instances join the breakthrough list: <strong><code>gsvm2rl9</code></strong> and <strong><code>neos-5044663-wairoa</code></strong> from MIPLIB, alongside <strong><code>XL-n9160-k379</code></strong> and <strong><code>Ghent2</code></strong> from CVRP. On <code>neos-5044663-wairoa</code>, the objective falls by <strong>1,102.353</strong> relative to the package BKS. <code>Ghent2</code> reaches <strong>257,611</strong>, improving its package baseline by <strong>20</strong>.</p>
+<h2>Pushing Past Our Own Records</h2>
+<ul>
+<li><strong><code>neos-3754224-navua</code></strong> drops from <strong>80,919.1735194494</strong> to <strong>66,505.14348861517</strong>—a reduction of <strong>14,414.030</strong>, or <strong>17.81%</strong> beyond our previous best.</li>
+<li><strong><code>dmu76</code> and <code>dmu78</code></strong> improve their best recorded makespans from <strong>6,706 to 6,703</strong> and <strong>6,742 to 6,735</strong>, respectively.</li>
+<li><strong><code>neos-1423785</code></strong> lowers the objective by a further <strong>18.153</strong>, reaching <strong>21,874.921745164418</strong>.</li>
+<li><strong><code>XL-n4635-k790</code> and <code>Brussels2</code></strong> each remove another <strong>11</strong> from their previous project-best route costs.</li>
+</ul>
+<h2>How the Improvements Were Found</h2>
+<p><strong>Schedule recombination unlocked <code>dmu78</code>.</strong> A focused CP-SAT model combined information from <strong>91 parent schedules</strong>, retaining shared machine-order decisions while searching disputed orderings. The run produced the <strong>6,735</strong> makespan. On <code>dmu76</code>, randomized CP-SAT large-neighborhood search reached <strong>6,703</strong>.</p>
+<p><strong>Route reuse delivered the final step on <code>Ghent2</code>.</strong> After generating and improving routes, a SCIP model selected a complete solution from a pool of <strong>2,949 routes</strong>, reducing the incumbent from <strong>257,612 to 257,611</strong>.</p>
+<p><strong>A fixed-charge redesign drove the gain on <code>neos-3754224-navua</code>.</strong> The executed program switched off five costly binary activations and solved a continuous feasibility-repair LP over the original model’s rows, producing the submitted objective of <strong>66,505.14348861517</strong>. Other MIP improvements used continuous polishing within the configured checker tolerances.</p>
+<h2>Appendix: The 10 Updates</h2>
+<h3>New Breakthroughs — 4 Instances</h3>
+<div class="report-table"><table>
+<thead>
+<tr>
+<th>Instance</th>
+<th style="text-align: right;">New Objective</th>
+<th style="text-align: right;">Package BKS</th>
+<th style="text-align: right;">Latest Recorded Public BKS</th>
+<th style="text-align: right;">Improvement vs. Package BKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gsvm2rl9</code></td>
+<td style="text-align: right;">7438.169012571081</td>
+<td style="text-align: right;">7438.181021170049</td>
+<td style="text-align: right;">7438.181021170049</td>
+<td style="text-align: right;">0.000161%</td>
+</tr>
+<tr>
+<td><code>neos-5044663-wairoa</code></td>
+<td style="text-align: right;">4653382.2020477</td>
+<td style="text-align: right;">4654484.555290671</td>
+<td style="text-align: right;">4654484.555290672</td>
+<td style="text-align: right;">0.023684%</td>
+</tr>
+<tr>
+<td><code>XL-n9160-k379</code></td>
+<td style="text-align: right;">323564</td>
+<td style="text-align: right;">323566</td>
+<td style="text-align: right;">323566</td>
+<td style="text-align: right;">0.000618%</td>
+</tr>
+<tr>
+<td><code>Ghent2</code></td>
+<td style="text-align: right;">257611</td>
+<td style="text-align: right;">257631</td>
+<td style="text-align: right;">257565.0</td>
+<td style="text-align: right;">0.007763%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Improved Solutions — 6 Instances</h3>
+<div class="report-table"><table>
+<thead>
+<tr>
+<th>Instance</th>
+<th style="text-align: right;">New Objective</th>
+<th style="text-align: right;">Previous Project Best</th>
+<th style="text-align: right;">Package BKS</th>
+<th style="text-align: right;">Latest Recorded Public BKS</th>
+<th style="text-align: right;">Improvement vs. Package BKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neos-3754224-navua</code></td>
+<td style="text-align: right;">66505.14348861517</td>
+<td style="text-align: right;">80919.1735194494</td>
+<td style="text-align: right;">157909.06776099856</td>
+<td style="text-align: right;">52769.6101074</td>
+<td style="text-align: right;">57.883898%</td>
+</tr>
+<tr>
+<td><code>neos-1423785</code></td>
+<td style="text-align: right;">21874.921745164418</td>
+<td style="text-align: right;">21893.07500190983</td>
+<td style="text-align: right;">21893.2638217527</td>
+<td style="text-align: right;">21893.26</td>
+<td style="text-align: right;">0.083780%</td>
+</tr>
+<tr>
+<td><code>dmu76</code></td>
+<td style="text-align: right;">6703</td>
+<td style="text-align: right;">6706</td>
+<td style="text-align: right;">6708</td>
+<td style="text-align: right;">6708</td>
+<td style="text-align: right;">0.074538%</td>
+</tr>
+<tr>
+<td><code>dmu78</code></td>
+<td style="text-align: right;">6735</td>
+<td style="text-align: right;">6742</td>
+<td style="text-align: right;">6744</td>
+<td style="text-align: right;">6744</td>
+<td style="text-align: right;">0.133452%</td>
+</tr>
+<tr>
+<td><code>XL-n4635-k790</code></td>
+<td style="text-align: right;">609672</td>
+<td style="text-align: right;">609683</td>
+<td style="text-align: right;">609684</td>
+<td style="text-align: right;">609684</td>
+<td style="text-align: right;">0.001968%</td>
+</tr>
+<tr>
+<td><code>Brussels2</code></td>
+<td style="text-align: right;">344773</td>
+<td style="text-align: right;">344784</td>
+<td style="text-align: right;">344811</td>
+<td style="text-align: right;">344736.0</td>
+<td style="text-align: right;">0.011021%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>All ten instances are minimization problems. “New breakthroughs” are first qualified project results below package BKS; “improved solutions” surpass our previous project best. Percentage improvements in the tables use package BKS as the denominator. Public BKS values follow the site’s current source records and are listed separately from package baselines.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

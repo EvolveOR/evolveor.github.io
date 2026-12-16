@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Closes 60 MIPLIB Instances in V1.3 | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>EvolveOR Closes 60 MIPLIB Instances in V1.3</h1>
+<p><strong>December 13, 2026</strong></p>
+<blockquote>
+<p>EvolveOR has closed <strong>60 of 208 MIPLIB instances</strong>. Feasible solutions match proven lower bounds on <strong>52</strong> instances, four more reach a relative gap below <strong>10⁻⁶</strong>, and four models are provably infeasible.</p>
+</blockquote>
+<h2>A better solution and a proof on <code>nucorsav</code></h2>
+<p>The MIPLIB v38 reference for <code>nucorsav</code> was 73.74164226007822. EvolveOR verified a solution at <strong>73.610642260078234</strong>, about <strong>0.178%</strong> lower. A separate bound proves that no feasible arrangement can cost less.</p>
+<p>The proof starts with the cost of switching bins. The 40 pieces need at least seven bins, and using nine or more forces at least seven changes across the two production sequences. For seven and eight bins, the proof enumerates the possible bin sizes and splits between the sequences. Accounting for which pieces can follow one another brings the lower bound up to the cost of the solution.</p>
+<h2>When a known solution becomes a proven optimum</h2>
+<p>On <code>assign1-10-4</code>, a feasible assignment worth <strong>422</strong> was already known. The initial lower bound was only <strong>377.444386</strong>. Could a different grouping of the 52 people do better?</p>
+<p>Every assignment must contain eight groups of five and two groups of six. By assigning a price to each person, we could bound the cost of each group separately. The check covered all <strong>2,598,960</strong> five-person groups and <strong>20,358,520</strong> six-person groups. Every person appears exactly once, so the prices add up to the same total in every assignment. The resulting bound was <strong>422</strong>.</p>
+<h2>The 60th closure came down to 0.0162</h2>
+<p>On <code>gmut-76-50</code>, any solution better than the incumbent would have to fix <strong>25,725 binary variables</strong> to specific values. Substituting those values made the remaining problem small enough to check a proof with 2,163 steps. Every feasible objective is a multiple of 0.0001, so rounding the lower bound up to the next possible value tightened it to <strong>−14,171,897.4976</strong>.</p>
+<p>The feasible solution stood at <strong>−14,171,897.4814</strong>. The remaining difference of 0.0162 gives a relative gap of <strong>1.14 × 10⁻⁹</strong>, the smallest of the four positive gaps. The other three intervals belong to <code>gmut-76-40</code>, <code>minutedispatchstrategy</code> and <code>bmocbd3</code>. On <code>bmocbd3</code>, the zero-tolerance solution improved on the v38 reference by <strong>6,451.37</strong> objective units.</p>
+<h2>Four infeasibility proofs</h2>
+<p>For <code>gasprod1-1</code>, just five rows and the variable bounds suffice. They force the same variable to be at least <strong>1264.82189941406245</strong> and at most <strong>1264.821899414062</strong>. The contradiction is only <strong>4.5 × 10⁻¹³</strong>. That explains how a solution can pass the 10⁻⁵ feasibility check even though the original decimal model has no exact solution.</p>
+<p>Exhaustive searches also ruled out feasible solutions for <code>neos-3355323-arnon</code>, <code>neos-3603137-hoteo</code> and <code>supportcase30</code>.</p>
+<h2>Progress across 208 instances</h2>
+<p>Across the full set, <strong>105</strong> lower bounds improved from their starting values. That includes <strong>53</strong> instances that remain open. On the primal side, 143 instances have a zero-tolerance feasible solution on record. Under the separate 10⁻⁵ checks, 114 instances beat their MIPLIB v38 reference.</p>
+<p>Across all four benchmarks, the project’s count of instances beating the task-package BKS remains <strong>217</strong>, including <strong>139</strong> from MIPLIB. The 60 closures measure what we can prove about the models. They overlap with the solution records.</p>
+<h2>Appendix · All 60 closures and 53 further bound improvements</h2>
+<p>The 56 instances labeled <strong>Optimal</strong> comprise the 52 exact optima and four certified intervals below. Each finite result pairs a zero-tolerance solution with a global lower bound on the same original model.</p>
+<h3>52 exact optima</h3>
+<p>For 51 instances, computational certificates establish the lower bound. For <code>circ10-3</code>, the proof checks that the model satisfies the conditions of the published CIRC10 theorem by Uthus, Riddle and Guesgen.</p>
+<details class="proof-index"><summary>View all 52 matching bounds</summary>
+<div class="report-table" tabindex="0" role="region" aria-label="52 exact optima">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Initial lower bound</th><th scope="col">MIPLIB v38 BKS</th><th scope="col">Proven optimum</th></tr></thead><tbody>
+<tr><td><code>allcolor58</code></td><td>42</td><td>42</td><td>42</td></tr>
+<tr><td><code>assign1-10-4</code></td><td>377.444386</td><td>422</td><td>422</td></tr>
+<tr><td><code>bppc6-06</code></td><td>201</td><td>207.999999999</td><td>208</td></tr>
+<tr><td><code>circ10-3</code></td><td>242</td><td>242</td><td>242</td></tr>
+<tr><td><code>cvrpa-n64k9vrpi</code></td><td>0</td><td>1401</td><td>1401</td></tr>
+<tr><td><code>cvrpb-n45k5vrpi</code></td><td>0</td><td>751</td><td>751</td></tr>
+<tr><td><code>cvrpp-n16k8vrpi</code></td><td>282.375839</td><td>450</td><td>450</td></tr>
+<tr><td><code>dfn-bwin-DBE</code></td><td>56406.0914</td><td>73623.78788664003</td><td>73623.79</td></tr>
+<tr><td><code>fhnw-binschedule0</code></td><td>15642</td><td>15958</td><td>15958</td></tr>
+<tr><td><code>fhnw-binschedule1</code></td><td>52153</td><td>55158</td><td>55158</td></tr>
+<tr><td><code>fhnw-binschedule2</code></td><td>2273.5</td><td>2428</td><td>2428</td></tr>
+<tr><td><code>fhnw-schedule-paira100</code></td><td>−23.8016842</td><td>−15.1131226682367</td><td>−15.113116512593401992</td></tr>
+<tr><td><code>fhnw-schedule-paira200</code></td><td>−46.9081453</td><td>−19.3699612046452</td><td>−19.36996120464520581</td></tr>
+<tr><td><code>fhnw-schedule-paira400</code></td><td>−95.8844179</td><td>−36.27696674236886</td><td>−36.276966742368865136</td></tr>
+<tr><td><code>fhnw-schedule-pairb200</code></td><td>−51.5610835</td><td>−19.3699612046452</td><td>−19.36996120464520581</td></tr>
+<tr><td><code>fhnw-schedule-pairb400</code></td><td>−98.8384308</td><td>−36.27696674236886</td><td>−36.276966742368865136</td></tr>
+<tr><td><code>genus-g31-8</code></td><td>−27</td><td>−23</td><td>−21</td></tr>
+<tr><td><code>genus-sym-g31-8</code></td><td>−27</td><td>−23</td><td>−21</td></tr>
+<tr><td><code>genus-sym-grafo5708-48</code></td><td>−27</td><td>−21</td><td>−19</td></tr>
+<tr><td><code>ger50-17-trans-pop-3t</code></td><td>3884.84515</td><td>4038.441</td><td>4038.441</td></tr>
+<tr><td><code>graph40-20-1rand</code></td><td>−134.42884</td><td>−15</td><td>−15</td></tr>
+<tr><td><code>neos-2629914-sudost</code></td><td>42387.0653</td><td>48180</td><td>48180</td></tr>
+<tr><td><code>neos-2978205-isar</code></td><td>−11.9872276</td><td>−11.92580869</td><td>−11.925808687</td></tr>
+<tr><td><code>neos-2991472-kalu</code></td><td>0</td><td>12</td><td>12</td></tr>
+<tr><td><code>neos-3009394-lami</code></td><td>1.92857143</td><td>5.5</td><td>5.5</td></tr>
+<tr><td><code>neos-3208254-reiu</code></td><td>−38606.2553</td><td>−34902</td><td>−34902</td></tr>
+<tr><td><code>neos-3594536-henty</code></td><td>397821.689</td><td>401092</td><td>401092</td></tr>
+<tr><td><code>neos-3615091-sutlej</code></td><td>−1404604.89</td><td>−1048730.937912077</td><td>−1048730.8</td></tr>
+<tr><td><code>neos-3682128-sandon</code></td><td>21531270.9</td><td>34666767.4743958</td><td>34666770</td></tr>
+<tr><td><code>neos-3695882-vesdre</code></td><td>−7522.4774</td><td>518.0526087188509</td><td>518.5</td></tr>
+<tr><td><code>neos-4264598-oueme</code></td><td>5388920.94</td><td>5756860.80881009</td><td>6160929.6</td></tr>
+<tr><td><code>neos-4290317-perth</code></td><td>3017032.16</td><td>3017171.190778602</td><td>≈3017171.1907786021998131</td></tr>
+<tr><td><code>neos-4292145-piako</code></td><td>15702.1569</td><td>19229.99836942454</td><td>27652.5</td></tr>
+<tr><td><code>neos-4355351-swalm</code></td><td>33.45763</td><td>33.45757454008309</td><td>33.45763</td></tr>
+<tr><td><code>neos-4358725-tagus</code></td><td>2378.09139</td><td>4206.140099965</td><td>32225.700099</td></tr>
+<tr><td><code>neos-4360552-sangro</code></td><td>−12.0644768</td><td>−8</td><td>−8</td></tr>
+<tr><td><code>neos-4531126-vouga</code></td><td>412238.281</td><td>13216.63396836053</td><td>525020.0121343</td></tr>
+<tr><td><code>neos-4555749-wards</code></td><td>3187.97075</td><td>3759</td><td>3759</td></tr>
+<tr><td><code>neos-4562542-watut</code></td><td>4706.80045</td><td>5684</td><td>5684</td></tr>
+<tr><td><code>neos-4647032-veleka</code></td><td>27213.9842</td><td>27214.4801</td><td>27214.4801</td></tr>
+<tr><td><code>neos-5189128-totara</code></td><td>501198.807</td><td>2669619.635233123</td><td>2669619.63523312343818</td></tr>
+<tr><td><code>ns1456591</code></td><td>361.939022</td><td>988.1405440676191</td><td>988.14128344</td></tr>
+<tr><td><code>ns1631475</code></td><td>817.193748</td><td>11100</td><td>11100</td></tr>
+<tr><td><code>ns2124243</code></td><td>53998.333333</td><td>77458.47885152114</td><td>77460</td></tr>
+<tr><td><code>ns930473</code></td><td>0</td><td>821466</td><td>821466</td></tr>
+<tr><td><code>nucorsav</code></td><td>29.0461</td><td>73.74164226007822</td><td>73.610642260078234</td></tr>
+<tr><td><code>pb-grow22</code></td><td>−449587.303</td><td>−449544</td><td>−449544</td></tr>
+<tr><td><code>pizza27i</code></td><td>652380.8</td><td>701882</td><td>701882</td></tr>
+<tr><td><code>pizza78i</code></td><td>508093</td><td>564039</td><td>564039</td></tr>
+<tr><td><code>polygonpack4-7</code></td><td>−75324457.9</td><td>−51837758.96241999</td><td>≈−51837707.950340432747249</td></tr>
+<tr><td><code>proteindesign121hz512p19</code></td><td>3382</td><td>3382</td><td>3382</td></tr>
+<tr><td><code>supportcase31</code></td><td>−3721177.76</td><td>−3720097.298</td><td>−3720097.298</td></tr>
+</tbody></table></div>
+</details>
+<h3>Four positive relative gaps below 10⁻⁶</h3>
+<div class="report-table" tabindex="0" role="region" aria-label="Four certified intervals">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Proven lower bound</th><th scope="col">Feasible objective</th><th scope="col">Relative gap</th></tr></thead><tbody>
+<tr><td><code>bmocbd3</code></td><td>≈−373603040.36931344285456</td><td>≈−373602666.81396093398524</td><td>≈9.99873357 × 10⁻⁷</td></tr>
+<tr><td><code>gmut-76-40</code></td><td>≈−14169528.927512546972545</td><td>−14169528.9091</td><td>≈1.29944666 × 10⁻⁹</td></tr>
+<tr><td><code>gmut-76-50</code></td><td>−14171897.4976</td><td>−14171897.4814</td><td>≈1.14310734 × 10⁻⁹</td></tr>
+<tr><td><code>minutedispatchstrategy</code></td><td>3109.903047947611</td><td>≈3109.9034777596576416756</td><td>≈1.3820752 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<h3>Four infeasible models</h3>
+<div class="report-table" tabindex="0" role="region" aria-label="Four infeasibility proofs">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Proof on the original model</th></tr></thead><tbody>
+<tr><td><code>gasprod1-1</code></td><td>Five rows force incompatible bounds on one variable.</td></tr>
+<tr><td><code>neos-3355323-arnon</code></td><td>Path enumeration and two endpoint checks exclude all remaining candidates.</td></tr>
+<tr><td><code>neos-3603137-hoteo</code></td><td>No permitted path arrangement realizes all 20 required contacts.</td></tr>
+<tr><td><code>supportcase30</code></td><td>Exhaustive enumeration rules out every compatible packing.</td></tr>
+</tbody></table></div>
+<h3>53 improved lower bounds on open instances</h3>
+<details class="proof-index"><summary>View all 53 lower-bound improvements</summary>
+<div class="report-table" tabindex="0" role="region" aria-label="53 other lower-bound improvements">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Initial lower bound</th><th scope="col">Improved lower bound</th></tr></thead><tbody>
+<tr><td><code>bab3</code></td><td>−733091.180443</td><td>−687081.92162</td></tr>
+<tr><td><code>bharat</code></td><td>3783727.85</td><td>3794631.256070482</td></tr>
+<tr><td><code>cdma</code></td><td>−63828900000000000</td><td>−24778478400000012.9324</td></tr>
+<tr><td><code>comp12-2idx</code></td><td>180.108268</td><td>181</td></tr>
+<tr><td><code>core2586-950</code></td><td>936.577</td><td>937</td></tr>
+<tr><td><code>core4284-1064</code></td><td>1054.52</td><td>1056</td></tr>
+<tr><td><code>d20200</code></td><td>12230.23475</td><td>12232</td></tr>
+<tr><td><code>dc1l</code></td><td>1744591.692942</td><td>≈1747856.3585243195604138</td></tr>
+<tr><td><code>ds-big</code></td><td>86.820068</td><td>≈86.820068236774404204953</td></tr>
+<tr><td><code>ex1010-pi</code></td><td>220.670087</td><td>224</td></tr>
+<tr><td><code>f2000</code></td><td>1331</td><td>1344</td></tr>
+<tr><td><code>fastxgemm-n3r22s4t6</code></td><td>84</td><td>90</td></tr>
+<tr><td><code>genus-g61-25</code></td><td>−58</td><td>−46</td></tr>
+<tr><td><code>genus-sym-g62-2</code></td><td>−54</td><td>−42</td></tr>
+<tr><td><code>graphdraw-grafo2</code></td><td>36314.1643</td><td>51988</td></tr>
+<tr><td><code>graphdraw-mainerd</code></td><td>31493.2257</td><td>31630</td></tr>
+<tr><td><code>graphdraw-opmanager</code></td><td>56741.4457</td><td>≈70376.333333333333333333</td></tr>
+<tr><td><code>ivu06-big</code></td><td>135.428</td><td>135.46161052188418288642</td></tr>
+<tr><td><code>ivu59</code></td><td>884.788371</td><td>885.0043129150450405</td></tr>
+<tr><td><code>liu</code></td><td>613</td><td>1074</td></tr>
+<tr><td><code>mining</code></td><td>−949724584.696851</td><td>≈−833603782.88718589323484</td></tr>
+<tr><td><code>n3700</code></td><td>1043942.659</td><td>≈1044596.6348464851441724</td></tr>
+<tr><td><code>nag</code></td><td>465</td><td>470</td></tr>
+<tr><td><code>nb10tb</code></td><td>12986061164.423624</td><td>≈12986135106.237479936101</td></tr>
+<tr><td><code>neos-1420546</code></td><td>22140.20247</td><td>22142.17777777</td></tr>
+<tr><td><code>neos-1420790</code></td><td>2944.664925</td><td>2983.7099931372164070328</td></tr>
+<tr><td><code>neos-1423785</code></td><td>−1668.912211</td><td>≈−998.34666688000053892</td></tr>
+<tr><td><code>neos-3355120-tarago</code></td><td>−11712060.9</td><td>≈−11232901.393937113593044</td></tr>
+<tr><td><code>neos-3634244-kauru</code></td><td>239.044636</td><td>710.13272207</td></tr>
+<tr><td><code>neos-3691541-lonja</code></td><td>−0.019851233</td><td>≈−0.0066719692409992414198443</td></tr>
+<tr><td><code>neos-5266653-tugela</code></td><td>40074.8618</td><td>52097.5604</td></tr>
+<tr><td><code>neos-848198</code></td><td>49535.31271</td><td>49536.160775622599</td></tr>
+<tr><td><code>nj2</code></td><td>47.1019816</td><td>119.480267333204369613</td></tr>
+<tr><td><code>nj3</code></td><td>26.6759647</td><td>98.548356</td></tr>
+<tr><td><code>ns1828997</code></td><td>0</td><td>2</td></tr>
+<tr><td><code>ns1856153</code></td><td>0</td><td>≈11.224893917963224893918</td></tr>
+<tr><td><code>ns1905797</code></td><td>11.75098</td><td>11.76773</td></tr>
+<tr><td><code>nsr8k</code></td><td>17503400</td><td>17504742.9481854209855</td></tr>
+<tr><td><code>polygonpack3-15</code></td><td>−114051303</td><td>≈−114023562.13152199864935</td></tr>
+<tr><td><code>polygonpack4-10</code></td><td>−93676573.4</td><td>−69253935</td></tr>
+<tr><td><code>polygonpack4-15</code></td><td>−114052544</td><td>−114011421</td></tr>
+<tr><td><code>ramos3</code></td><td>145.8</td><td>148</td></tr>
+<tr><td><code>scpl4</code></td><td>214.35471</td><td>215</td></tr>
+<tr><td><code>sct1</code></td><td>−218.139003</td><td>−213.540927150953</td></tr>
+<tr><td><code>sct5</code></td><td>−228.176552</td><td>≈−228.17396261003357513142</td></tr>
+<tr><td><code>seqsolve2short4288</code></td><td>33.1143818</td><td>60</td></tr>
+<tr><td><code>seqsolve3short4288excess384</code></td><td>−42615.0595</td><td>−42359</td></tr>
+<tr><td><code>shipsched</code></td><td>0</td><td>2966</td></tr>
+<tr><td><code>siena1</code></td><td>10163179.229002</td><td>10177836.606040362545104</td></tr>
+<tr><td><code>sorrell7</code></td><td>−210</td><td>−202</td></tr>
+<tr><td><code>stockholm</code></td><td>0.755613</td><td>94</td></tr>
+<tr><td><code>supportcase22</code></td><td>0.88353308</td><td>1</td></tr>
+<tr><td><code>t1722</code></td><td>98815.407611</td><td>100007</td></tr>
+</tbody></table></div>
+</details>
+<p class="report-note"><em>All objectives are minimized. Smaller feasible values and higher lower bounds are better. The relative gap is (U − L) / |U| for feasible value U and lower bound L. A positive gap below 10⁻⁶ meets EvolveOR’s closure threshold. Only equality proves an exact optimum. The ≈ symbol denotes rounded values. The instance list distinguishes task-package baselines from public references. These results describe EvolveOR’s checks on the original MPS files.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

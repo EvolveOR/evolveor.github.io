@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>7 of 17: EvolveOR Advances MIPLIB’s Long-Standing Open Challenges | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.1</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>7 of 17: EvolveOR Advances MIPLIB’s Long-Standing Open Challenges</h1>
+<p><strong>December 10, 2026</strong></p>
+<blockquote><p>EvolveOR improves the public BKS on seven of 17 open instances selected for having no follow-up solution submissions listed in MIPLIB’s public gallery. Five new project breakthroughs and two improved records bring its MIPLIB total to 105 package-BKS breakthroughs.</p></blockquote>
+<h2>Breaking New Ground</h2>
+<p>For all seven updated instances, MIPLIB’s solution gallery still lists only the original solutions found during MIPLIB2017 problem selection and published in 2018. EvolveOR now reports better objective values on each of them.</p>
+<p>The strongest relative improvement comes from <strong><code>ger50-17-trans-pop-3t</code></strong>, where the objective falls from <strong>4,038.441</strong> to <strong>4,035.7889394989497</strong>—a <strong>0.06567%</strong> improvement. On <strong><code>neos-2974461-ibar</code></strong>, the objective decreases by approximately <strong>4,094.324</strong> against the public BKS.</p>
+<p>Three further instances join the breakthrough list: <strong><code>cvrpp-n16k8vrpi</code></strong>, <strong><code>fhnw-binschedule2</code></strong>, and <strong><code>neos-4647032-veleka</code></strong>.</p>
+<h2>Improving Existing Records</h2>
+<p>EvolveOR also improves its previous project best on <strong><code>minutedispatchstrategy</code></strong>, from <strong>3,109.8979238652983</strong> to <strong>3,109.8787351444867</strong>, and on <strong><code>assign1-10-4</code></strong>, from <strong>421.9999999480003</strong> to <strong>421.9999809999993</strong>.</p>
+<h2>How the Improvements Were Found</h2>
+<p>For <strong><code>minutedispatchstrategy</code></strong>, a second search pass revisited overlapping 180-minute scheduling windows. Reoptimizing the window from minute <strong>421 to 600</strong> produced the final improved solution.</p>
+<p>For <strong><code>ger50-17-trans-pop-3t</code></strong>, iterative LP refinement improved the incumbent within the checker’s feasibility tolerances. On <strong><code>neos-2974461-ibar</code></strong>, an LP with bounded original-row residuals produced the final improvement.</p>
+<h2>Appendix: Seven Result Updates</h2>
+<h3>New Breakthroughs</h3>
+<div class="report-table"><table><thead>
+<tr><th>Instance</th><th>New Objective</th><th>Package BKS</th><th>Newest Public BKS¹</th><th>Improvement vs. Public BKS</th></tr>
+</thead><tbody>
+<tr><td><code>ger50-17-trans-pop-3t</code></td><td>4035.7889394989497</td><td>4038.4409999999903</td><td>4038.441</td><td>0.0656704%</td></tr>
+<tr><td><code>neos-2974461-ibar</code></td><td>468902080.44731796</td><td>468906174.7710002</td><td>468906174.771</td><td>0.000873165%</td></tr>
+<tr><td><code>neos-4647032-veleka</code></td><td>27214.43825189946</td><td>27214.48010000017</td><td>27214.4801</td><td>0.000153771%</td></tr>
+<tr><td><code>cvrpp-n16k8vrpi</code></td><td>449.99999</td><td>450.0</td><td>450</td><td>0.00000222222%</td></tr>
+<tr><td><code>fhnw-binschedule2</code></td><td>2427.999999</td><td>2428.0</td><td>2428</td><td>0.0000000411862%</td></tr>
+</tbody></table></div>
+<h3>Improved Solutions</h3>
+<div class="report-table"><table><thead>
+<tr><th>Instance</th><th>New Objective</th><th>Previous Project Best</th><th>Package BKS</th><th>Newest Public BKS¹</th><th>Improvement vs. Public BKS</th></tr>
+</thead><tbody>
+<tr><td><code>minutedispatchstrategy</code></td><td>3109.8787351444867</td><td>3109.8979238652983</td><td>3109.9034777596557</td><td>3109.903477759654</td><td>0.000795607%</td></tr>
+<tr><td><code>assign1-10-4</code></td><td>421.9999809999993</td><td>421.9999999480003</td><td>422.0</td><td>422</td><td>0.00000450237%</td></tr>
+</tbody></table></div>
+<p><em>Lower objective values are better. New breakthroughs are first-time project improvements over package BKS; improved solutions update existing project records. All seven pass the original-model solchecker at <code>1e-5</code> linear and integrality tolerances. ¹ Public BKS values use the website’s December 7, 2026 source snapshot; the seven official solution galleries were rechecked on December 10. Percentages measure improvement over public BKS.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

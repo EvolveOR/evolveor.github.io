@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Reaches 79 MIPLIB Closures, Up from 60 in Just Two Days | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>EvolveOR Reaches 79 MIPLIB Closures, Up from 60 in Just Two Days</h1>
+<p><strong>December 15, 2026</strong></p>
+<blockquote><p>EvolveOR has closed <strong>79 of 208 MIPLIB instances</strong>, reaching a closure rate of <strong>37.98%</strong>. Today's 11 new closures include seven exact optimality proofs and four certified relative gaps below 10⁻⁶.</p></blockquote>
+<h2>19 More Problems Closed in Two Days</h2>
+<p>On December 13, EvolveOR reported its first 60 MIPLIB closures. Just two days later, that number has climbed to <strong>79</strong>, a <strong>31.7% increase</strong>.</p>
+<p>The cumulative results now comprise:</p>
+<ul>
+<li><strong>66 exact optima</strong> with matching primal and dual bounds.</li>
+<li><strong>9 certified intervals</strong> with relative gaps below 10⁻⁶.</li>
+<li><strong>4 proven infeasible instances</strong>.</li>
+</ul>
+<p>Across the full 208-instance benchmark, EvolveOR has also established zero-tolerance feasible solutions for <strong>180 instances</strong> and improved the initial lower bounds on <strong>128 instances</strong>.</p>
+<h2>Proving That 497 Is the Limit</h2>
+<p>Two of today's most striking results come from <code>xmas10</code> and <code>xmas10-2</code>.</p>
+<p>Both instances encode a challenging path problem on a <strong>30 × 30 grid</strong>. A feasible path covering 497 cells was already known. The remaining question was whether a longer path could exist.</p>
+<p>EvolveOR divided each grid into three strips and applied dynamic programming to track partial paths, their connections and the constraints across strip boundaries.</p>
+<p>Because both endpoints share the same checkerboard color, every valid path must contain an odd number of cells. Ruling out paths of 499 or more cells was therefore sufficient to establish the exact optimum.</p>
+<p>The search eliminated every remaining possibility on both instances, proving that <strong>497 is the maximum achievable path size</strong>.</p>
+<h2>From a 468,131-Unit Gap to Just 3.68</h2>
+<p>On <code>sing11</code>, a power generation scheduling problem, EvolveOR reduced the absolute optimality gap from <strong>468,130.98 to just 3.68</strong>.</p>
+<p>The proof decomposed the problem into individual generation schedules and hourly dispatch decisions. Carefully constructed prices connected the two parts, allowing each to contribute to a rigorous global lower bound.</p>
+<p>After examining <strong>144,518 dispatch nodes</strong> across 168 scheduling hours, the resulting relative gap fell to <strong>1.92 × 10⁻⁷</strong>.</p>
+<p>The same approach established an exact optimum on <code>sing5</code>, closing the gap completely at <strong>18,778,435.607677372</strong>.</p>
+<h2>Progress Beyond the 79 Closures</h2>
+<p>Today's updates improved primal or dual bounds on <strong>71 distinct MIPLIB instances</strong>, including 60 that remain open.</p>
+<p>Across all four benchmarks, EvolveOR maintains <strong>236 instances with improvements over their task-package BKS</strong>, including 156 MIPLIB instances.</p>
+<hr>
+<h2>Appendix · Today's 11 New MIPLIB Closures</h2>
+<h3 id="exact-optima">7 Exact Optima</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="exact-optima">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Lower Bound</th><th scope="col">Proven Optimum</th></tr></thead>
+<tbody>
+<tr><td><code>fastxgemm-n3r21s3t6</code></td><td>2,114</td><td><strong>2,147</strong></td></tr>
+<tr><td><code>ns2122698</code></td><td>62,785.622771</td><td><strong>68,750</strong></td></tr>
+<tr><td><code>seqsolve2short4288</code></td><td>60</td><td><strong>84</strong></td></tr>
+<tr><td><code>sing5</code></td><td>18,418,516.013138</td><td><strong>18,778,435.607677372</strong></td></tr>
+<tr><td><code>sorrell7</code></td><td>−202</td><td><strong>−198</strong></td></tr>
+<tr><td><code>xmas10</code></td><td>−546</td><td><strong>−497</strong></td></tr>
+<tr><td><code>xmas10-2</code></td><td>−548.904684</td><td><strong>−497</strong></td></tr>
+</tbody></table></div>
+<h3 id="certified-gaps">4 Certified Relative Gaps Below 10⁻⁶</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="certified-gaps">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Feasible Upper Bound</th><th scope="col">Proven Lower Bound</th><th scope="col">Relative Gap</th></tr></thead>
+<tbody>
+<tr><td><code>sing11</code></td><td>19,108,302.200442</td><td>19,108,298.522854</td><td><strong>1.92 × 10⁻⁷</strong></td></tr>
+<tr><td><code>cmflsp40-36-2-10</code></td><td>66,452,236.453600</td><td>66,452,181.672090</td><td><strong>8.24 × 10⁻⁷</strong></td></tr>
+<tr><td><code>cmflsp60-36-2-6</code></td><td>73,891,245.647600</td><td>73,891,179.896550</td><td><strong>8.90 × 10⁻⁷</strong></td></tr>
+<tr><td><code>neos-3355120-tarago</code></td><td>−11,116,112.216619</td><td>−11,116,123</td><td><strong>9.70 × 10⁻⁷</strong></td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All finite results use zero-tolerance feasible solutions and proven global lower bounds on the original decimal models. Exact optimality requires equality of both bounds. Positive relative gaps below 10⁻⁶ qualify as closures under the project's reporting criterion. Values are rounded for display. The proof for <code>fastxgemm-n3r21s3t6</code> incorporates an external matrix multiplication rank theorem.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

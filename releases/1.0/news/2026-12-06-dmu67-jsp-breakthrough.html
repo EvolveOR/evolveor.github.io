@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>183 Breakthroughs: EvolveOR Advances on dmu67 | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.0</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1><strong>183 Breakthroughs: EvolveOR Advances on dmu67</strong></h1>
+<p><strong><time datetime="2026-12-06">December 6, 2026</time></strong></p>
+<blockquote><p><strong>Highlights</strong>: EvolveOR adds a new <strong>Job Shop Scheduling (JSP)</strong> breakthrough on <strong><code>dmu67</code></strong>, reducing the makespan from <strong>5,774 to 5,773</strong> and bringing our cumulative total of package-BKS breakthroughs to <strong>183 instances</strong>.</p></blockquote>
+<hr>
+<h2><strong>Breaking New Ground: A Better Schedule for dmu67</strong></h2>
+<p>EvolveOR has achieved its first package-BKS breakthrough on <strong><code>dmu67</code></strong>, a scheduling instance comprising <strong>40 jobs, 20 machines, and 800 operations</strong>.</p>
+<p>The new feasible schedule completes all operations with a makespan of <strong>5,773</strong>, improving the package baseline by <strong>one time unit</strong>, or approximately <strong>0.017319%</strong>. It also improves upon the public upper bound of <strong>5,774</strong> currently listed by <a href="https://optimizizer.com/DMU.php">Optimizizer</a>.</p>
+<p>The complete schedule passed the original task’s feasibility checks and has been added to the project’s published results.</p>
+<h2>How the Better Schedule Was Found</h2>
+<p>The advance came from a warm-started <strong>OR-Tools CP-SAT search</strong>. After critical-block tabu search and path-relinking attempts stalled at <strong>5,774</strong>, EvolveOR built a constraint model covering all <strong>800 operations</strong>, preserving job precedence and machine-capacity constraints while allowing machine processing orders to change. The supplied schedule served as a search hint, with the scheduling horizon bounded by its makespan.</p>
+<p>A run of approximately <strong>117 minutes</strong>, with large-neighborhood search enabled, returned a feasible schedule of <strong>5,773</strong>. The resulting schedule changed the processing order on <strong>15 of the 20 machines</strong> and became the final submission, which passed the original task’s feasibility checks.</p>
+<hr>
+<h2><strong>Appendix: Today’s New Breakthrough</strong></h2>
+<div class="report-table" role="region" tabindex="0" aria-label="New breakthrough for dmu67"><table>
+<thead><tr><th scope="col">Instance</th><th scope="col">New Objective</th><th scope="col">Package BKS</th><th scope="col">Latest Public BKS</th><th scope="col">Relative Improvement</th></tr></thead>
+<tbody><tr><td><code>dmu67</code></td><td><strong>5,773</strong></td><td>5,774</td><td><a href="https://optimizizer.com/DMU.php">5,774</a></td><td><strong>0.017319%</strong></td></tr></tbody></table></div>
+<p><em>Note: dmu67 minimizes makespan; lower values are better. “New breakthrough” denotes the project’s first registered improvement over the package BKS. Relative improvement is measured against the package baseline, which matches the public BKS cited above.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

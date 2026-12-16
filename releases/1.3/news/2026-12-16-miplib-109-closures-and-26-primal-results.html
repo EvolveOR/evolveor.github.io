@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Crosses the Halfway Mark on MIPLIB with 109 Closures and 26 New Primal Results | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="evolveor-crosses-the-halfway-mark-on-miplib-with-109-closures-and-26-new-primal-results">EvolveOR Crosses the Halfway Mark on MIPLIB with 109 Closures and 26 New Primal Results</h1>
+<p><strong>December 16, 2026</strong></p>
+<blockquote><p><strong>Highlights</strong> — EvolveOR has closed <strong>more than half of the 208 open MIPLIB instances</strong> in its benchmark. With <strong>30 new closures</strong> in a single day, the cumulative total has reached <strong>109 (52.40%)</strong>. Alongside these advances, EvolveOR recorded <strong>2 first-time primal breakthroughs and 24 improved solutions</strong>, bringing its cumulative coverage of package-BKS breakthroughs to <strong>165 MIPLIB instances (79.33%)</strong>.</p></blockquote>
+<hr>
+<h2 id="from-60-to-109-closures-in-just-three-days">From 60 to 109 Closures in Just Three Days</h2>
+<p>On December 13, EvolveOR reported its first 60 MIPLIB closures. Three days later, that number has nearly doubled.</p>
+<p>Today's 30 new closures include <strong>25 exact optimality proofs</strong> and <strong>5 certified relative gaps below 10⁻⁶</strong>, bringing the cumulative results to:</p>
+<ul>
+<li><strong>91 exact optima</strong> with matching primal and dual bounds.</li>
+<li><strong>14 certified intervals</strong> with relative gaps below 10⁻⁶.</li>
+<li><strong>4 proven infeasible instances</strong>.</li>
+</ul>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="from-60-to-109-closures-in-just-three-days">
+<table><thead><tr><th scope="col">Date</th><th scope="col">Additional Closures</th><th scope="col">Total Closed</th><th scope="col">Closure Rate</th></tr></thead>
+<tbody>
+<tr><td>December 13</td><td>—</td><td>60</td><td>28.85%</td></tr>
+<tr><td>December 15</td><td>+19</td><td>79</td><td>37.98%</td></tr>
+<tr><td><strong>December 16</strong></td><td><strong>+30</strong></td><td><strong>109</strong></td><td><strong>52.40%</strong></td></tr>
+</tbody></table></div>
+<p><strong>For the first time, the number of closed instances exceeds the number still open.</strong></p>
+<h2 id="advancing-both-primal-and-dual-bounds">Advancing Both Primal and Dual Bounds</h2>
+<p>Across the 208-instance benchmark, EvolveOR strengthened global lower bounds on <strong>67 instances</strong> and improved or established zero-tolerance feasible solutions on <strong>22 instances</strong>.</p>
+<p>Among the 30 newly closed problems, 17 already had feasible solutions that have now been certified within the closure threshold. The remaining 13 required new or improved feasible solutions alongside stronger lower bounds.</p>
+<p>Several substantial primal improvements contributed to these closures:</p>
+<ul>
+<li><strong><code>ns1849932</code></strong> — reduced the feasible objective from <strong>617 to 597</strong> and proved exact optimality.</li>
+<li><strong><code>sing17</code></strong> — lowered the objective by <strong>3,106.44</strong>, closing the gap at <strong>36,152,849.21080074</strong>.</li>
+<li><strong><code>neos-4232544-orira</code></strong> — improved the zero-tolerance feasible objective by <strong>13,914.4</strong>, establishing an exact optimum of <strong>5,539,292.8</strong>.</li>
+<li><strong><code>rocII-8-11</code></strong> — improved the objective from approximately <strong>−8.739845 to −9.717604</strong>, a gain of <strong>11.19%</strong>, with a matching global lower bound.</li>
+</ul>
+<h2 id="primal-search-reaches-165-miplib-breakthroughs">Primal Search Reaches 165 MIPLIB Breakthroughs</h2>
+<p>In parallel with the optimality campaign, EvolveOR delivered <strong>26 updates</strong> under the original benchmark evaluation protocol.</p>
+<p>Two instances achieved their first project breakthroughs over the package BKS:</p>
+<ul>
+<li><strong><code>scpl4</code></strong> — improved the evaluated objective from <strong>259 to 227.430757</strong>, a <strong>12.19%</strong> gain.</li>
+<li><strong><code>fhnw-binschedule0</code></strong> — lowered the objective from <strong>15,958 to 15,954.134706</strong>.</li>
+</ul>
+<p>EvolveOR also surpassed its previous results on <strong>24 instances</strong>, with several particularly significant gains:</p>
+<ul>
+<li><strong><code>neos-3754224-navua</code></strong> — achieved a <strong>39.39% improvement</strong> over the previous project result, reducing the objective from <strong>23,581.16 to 14,292.45</strong>.</li>
+<li><strong><code>neos-4232544-orira</code></strong> — cut the objective by another <strong>109,714.40</strong>.</li>
+<li><strong><code>eva1aprime6x6opt</code></strong> — improved the objective by <strong>2.72%</strong>, from <strong>−18.308571 to −18.806205</strong>.</li>
+<li><strong><code>gmut-76-50</code></strong> — lowered the objective by a further <strong>865.16</strong>.</li>
+</ul>
+<p>All 26 submissions passed the original task evaluation and MIPLIB's solution checker with linear and integrality tolerances set to 10⁻⁵. Their evaluated objectives surpassed the corresponding public BKS values in the December 12 snapshot.</p>
+<p>Across all four benchmarks, EvolveOR has now recorded <strong>249 instances with improvements over their package BKS</strong>.</p>
+<h2 id="proving-597-is-optimal-on-ns1849932">Proving 597 Is Optimal on <code>ns1849932</code></h2>
+<p>The previous best feasible objective was <strong>617</strong>, with a global lower bound of <strong>546</strong>. EvolveOR improved the feasible solution to <strong>597</strong> and established a matching lower bound.</p>
+<p>The proof exploited the underlying graph structure of the 358-vertex instance. By combining degree balance, connectivity requirements and restrictions on directed cycles, EvolveOR derived three additional degree inequalities. Combining these inequalities with the original constraints through integer multipliers established a global lower bound of exactly 597.</p>
+<p>The entire <strong>71-unit optimality gap</strong> was eliminated.</p>
+<h2 id="eliminating-421-334-cases-on-polygonpack4-10">Eliminating 421,334 Cases on <code>polygonpack4-10</code></h2>
+<p>On this geometric packing problem, EvolveOR established an exact optimum of approximately <strong>−53,594,508.707583</strong>.</p>
+<p>The proof reconstructed the geometric constraints governing piece orientations, containment and separation. Using 16 projection directions, the search decomposed 192 remaining orientation combinations into <strong>421,334 cases</strong>.</p>
+<ul>
+<li><strong>421,022</strong> cases were proven infeasible.</li>
+<li><strong>308</strong> were eliminated through objective bounds.</li>
+<li>The final <strong>4</strong> were resolved through exact rational arithmetic, establishing equality with the best feasible objective.</li>
+</ul>
+<p>The same round also established exact optimality on <code>polygonpack3-15</code> and reduced the certified relative gap on <code>polygonpack5-15</code> to <strong>9.91 × 10⁻⁷</strong>.</p>
+<h2 id="the-remaining-99">The Remaining 99</h2>
+<p>Across the full MIPLIB benchmark, EvolveOR has now established zero-tolerance feasible solutions for <strong>193 of 208 instances</strong>.</p>
+<p>Of the 99 instances that remain open, <strong>37 received stronger lower bounds in this update</strong>, bringing them closer to closure.</p>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="the-remaining-99">
+<table><thead><tr><th scope="col">MIPLIB Progress</th><th scope="col">Instances</th><th scope="col">Coverage</th></tr></thead>
+<tbody>
+<tr><td>Zero-tolerance feasible solutions</td><td>193/208</td><td>92.79%</td></tr>
+<tr><td>Package-BKS breakthroughs</td><td>165/208</td><td>79.33%</td></tr>
+<tr><td><strong>Closed instances</strong></td><td><strong>109/208</strong></td><td><strong>52.40%</strong></td></tr>
+<tr><td>Exact optimality proofs</td><td>91/208</td><td>43.75%</td></tr>
+<tr><td>Remaining open instances</td><td>99/208</td><td>47.60%</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="appendix-a-30-new-miplib-closures">Appendix A · 30 New MIPLIB Closures</h2>
+<h3 id="25-exact-optima">25 Exact Optima</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="25-exact-optima">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Lower Bound</th><th scope="col">Proven Optimum</th></tr></thead>
+<tbody>
+<tr><td><code>cdma</code></td><td>−24,778,478,400,000,012.9324</td><td>−22,633,989,013,333,323.14648</td></tr>
+<tr><td><code>fastxgemm-n3r22s4t6</code></td><td>90</td><td>1,150</td></tr>
+<tr><td><code>fastxgemm-n3r23s5t6</code></td><td>84</td><td>153</td></tr>
+<tr><td><code>hgms62</code></td><td>−45,100.24671604</td><td>−44,837.24534668</td></tr>
+<tr><td><code>milo-v12-6-r1-75-1</code></td><td>815,228.80815986</td><td>1,153,756.39820568</td></tr>
+<tr><td><code>neos-1420790</code></td><td>2,989.69</td><td>3,119.80600159</td></tr>
+<tr><td><code>neos-3691541-lonja</code></td><td>−0.00667197</td><td>0.06458807</td></tr>
+<tr><td><code>neos-4232544-orira</code></td><td>5,069,994.69803344</td><td>5,539,292.8</td></tr>
+<tr><td><code>neos-4533806-waima</code></td><td>3,064</td><td>4,870</td></tr>
+<tr><td><code>neos-4545615-waita</code></td><td>4,082</td><td>6,305</td></tr>
+<tr><td><code>neos-5044663-wairoa</code></td><td>4,654,086.71671795</td><td>4,654,400</td></tr>
+<tr><td><code>neos-5221106-oparau</code></td><td>49.18</td><td>50.48</td></tr>
+<tr><td><code>neos-5266653-tugela</code></td><td>54,551.77041907</td><td>65,144.08930913</td></tr>
+<tr><td><code>ns1849932</code></td><td>546</td><td>597</td></tr>
+<tr><td><code>ns1905797</code></td><td>11.76773</td><td>13.59658</td></tr>
+<tr><td><code>polygonpack3-15</code></td><td>−114,023,562.131522</td><td>−55,657,804.17937626</td></tr>
+<tr><td><code>polygonpack4-10</code></td><td>−59,665,442.42564</td><td>−53,594,508.70758318</td></tr>
+<tr><td><code>rocII-10-11</code></td><td>−11.97486484</td><td>−11.80052088</td></tr>
+<tr><td><code>rocII-8-11</code></td><td>−11.92799846</td><td>−9.71760400</td></tr>
+<tr><td><code>sct5</code></td><td>−228.17396261</td><td>−228.14115377</td></tr>
+<tr><td><code>sing17</code></td><td>35,599,217.986835</td><td>36,152,849.21080074</td></tr>
+<tr><td><code>supportcase23</code></td><td>−12,952</td><td>−12,160.65935416</td></tr>
+<tr><td><code>supportcase41</code></td><td>28</td><td>32.00075185</td></tr>
+<tr><td><code>uccase10</code></td><td>38,988.6934412</td><td>39,133.54524375</td></tr>
+<tr><td><code>zeil</code></td><td>813.51024987</td><td>1,053.4485</td></tr>
+</tbody></table></div>
+<h3 id="5-certified-relative-gaps-below-10">5 Certified Relative Gaps Below 10⁻⁶</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="5-certified-relative-gaps-below-10">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Feasible Upper Bound</th><th scope="col">Proven Lower Bound</th><th scope="col">Relative Gap</th></tr></thead>
+<tbody>
+<tr><td><code>hgms30</code></td><td>−44,338.74481266</td><td>−44,338.78910706</td><td>9.9900 × 10⁻⁷</td></tr>
+<tr><td><code>neos-3754224-navua</code></td><td>58,573.96862856</td><td>58,573.94756954</td><td>3.5953 × 10⁻⁷</td></tr>
+<tr><td><code>neos-4285819-pedja</code></td><td>66.39348825</td><td>66.39348306</td><td>7.8165 × 10⁻⁸</td></tr>
+<tr><td><code>ns1679495</code></td><td>2,642,035.19871373</td><td>2,642,033.49934686</td><td>6.4320 × 10⁻⁷</td></tr>
+<tr><td><code>polygonpack5-15</code></td><td>−57,934,982.59153125</td><td>−57,935,040</td><td>9.9091 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All finite closure results use zero-tolerance feasible solutions and proven global lower bounds on the original decimal models. Exact optimality requires equality of both bounds. Positive relative gaps below 10⁻⁶ qualify as closures under the project's reporting criterion. The two Fastxgemm proofs incorporate an external matrix multiplication rank theorem.</em></p>
+<hr>
+<h2 id="appendix-b-26-primal-updates">Appendix B · 26 Primal Updates</h2>
+<h3 id="2-first-time-breakthroughs">2 First-Time Breakthroughs</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="2-first-time-breakthroughs">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">New Objective</th><th scope="col">Package BKS</th><th scope="col">Public BKS (Dec 12)</th><th scope="col">Relative Gain</th></tr></thead>
+<tbody>
+<tr><td><code>scpl4</code></td><td>227.43075726</td><td>259</td><td>259</td><td><strong>12.1889%</strong></td></tr>
+<tr><td><code>fhnw-binschedule0</code></td><td>15,954.13470617</td><td>15,958</td><td>15,958</td><td>0.02422%</td></tr>
+</tbody></table></div>
+<h3 id="24-improved-solutions">24 Improved Solutions</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="24-improved-solutions">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">New Objective</th><th scope="col">Previous Project Best</th><th scope="col">Package BKS</th><th scope="col">Public BKS (Dec 12)</th></tr></thead>
+<tbody>
+<tr><td><code>dfn-bwin-DBE</code></td><td>73,203.126954</td><td>73,507.299475</td><td>73,623.787887</td><td>73,623.787887</td></tr>
+<tr><td><code>dws012-02</code></td><td>119,443.308605</td><td>119,443.310619</td><td>119,443.310724</td><td>119,443.310724</td></tr>
+<tr><td><code>eva1aprime6x6opt</code></td><td>−18.806205</td><td>−18.308571</td><td>−18.101470</td><td>−18.101470</td></tr>
+<tr><td><code>fhnw-schedule-paira100</code></td><td>−15.150919935941</td><td>−15.150919935891</td><td>−15.113123</td><td>−15.113123</td></tr>
+<tr><td><code>gmut-76-40</code></td><td>−14,169,708.343618</td><td>−14,169,675.638187</td><td>−14,169,460.967500</td><td>−14,169,528.909100</td></tr>
+<tr><td><code>gmut-76-50</code></td><td>−14,172,909.739340</td><td>−14,172,044.576589</td><td>−14,171,397.827500</td><td>−14,171,897.481400</td></tr>
+<tr><td><code>gsvm2rl11</code></td><td>18,118.761669454</td><td>18,118.761669740</td><td>18,121.637644</td><td>18,121.637644</td></tr>
+<tr><td><code>gsvm2rl9</code></td><td>7,436.820019</td><td>7,437.009848</td><td>7,438.181021</td><td>7,438.181021</td></tr>
+<tr><td><code>lr1dr02vc05v8a-t360</code></td><td>121,484.813739</td><td>121,522.392143</td><td>126,533.385198</td><td>121,524.586005</td></tr>
+<tr><td><code>neos-3634244-kauru</code></td><td>1,397.959766</td><td>1,397.987716</td><td>1,398.014671</td><td>1,398.014671</td></tr>
+<tr><td><code>neos-3754224-navua</code></td><td>14,292.450770</td><td>23,581.156650</td><td>157,909.067761</td><td>52,769.610107</td></tr>
+<tr><td><code>neos-4232544-orira</code></td><td>5,126,687</td><td>5,236,401.4</td><td>5,557,371.4</td><td>5,538,597.4</td></tr>
+<tr><td><code>neos-4647032-veleka</code></td><td>27,213.567408</td><td>27,214.438252</td><td>27,214.480100</td><td>27,214.480100</td></tr>
+<tr><td><code>neos-5189128-totara</code></td><td>2,669,587.609820</td><td>2,669,619.635230</td><td>6,459,876.138514</td><td>2,669,619.635233</td></tr>
+<tr><td><code>neos-5266653-tugela</code></td><td>65,144.089305</td><td>65,144.089309</td><td>65,257.573990</td><td>65,144.089309</td></tr>
+<tr><td><code>ns1679495</code></td><td>2,638,121.157720</td><td>2,638,138.113606</td><td>2,642,035.198713</td><td>2,642,035.189963</td></tr>
+<tr><td><code>ns2124243</code></td><td>77,374.998442</td><td>77,379.247348</td><td>77,459.991691</td><td>77,458.478852</td></tr>
+<tr><td><code>polygonpack4-15</code></td><td>−63,616,265.960028</td><td>−63,616,265.906665</td><td>−63,613,612.411218</td><td>−63,613,643.561714</td></tr>
+<tr><td><code>rocII-10-11</code></td><td>−11.800774666</td><td>−11.800774627</td><td>−11.793992743</td><td>−11.800521208</td></tr>
+<tr><td><code>shs1042</code></td><td>11,065.335665</td><td>11,065.458874</td><td>11,070.701662</td><td>11,070.701580</td></tr>
+<tr><td><code>supportcase31</code></td><td>−3,720,097.300000</td><td>−3,720,097.298000</td><td>−3,720,096.597000</td><td>−3,720,097.298000</td></tr>
+<tr><td><code>supportcase39</code></td><td>−1,085,085.091233</td><td>−1,085,085.091227</td><td>−1,085,083.856821</td><td>−1,085,085.091227</td></tr>
+<tr><td><code>supportcase41</code></td><td>31.997849980</td><td>32.000751850</td><td>32.000768321</td><td>32.000768321</td></tr>
+<tr><td><code>uccase10</code></td><td>39,132.459280</td><td>39,133.191242</td><td>39,133.584110</td><td>39,133.576688</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All instances are minimization problems. Primal results follow the original benchmark evaluation protocol with feasibility and integrality tolerances of 10⁻⁵. Closure results in Appendix A require zero-tolerance primal feasibility, so the two protocols can yield different objective values for the same instance. For example, the evaluated objective of 227.430757 on <code>scpl4</code> corresponds to an objective of 259 after rounding its integer variables. The update on <code>fhnw-schedule-paira100</code> reflects a trailing-digit improvement at the original verification precision. Package BKS values follow the site's original baseline, while public BKS values refer to the December 12 snapshot. Values are rounded for display.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>165 Verified Breakthroughs: EvolveOR Matches the Public Best on nag and Delivers Eight Updates | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.1</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>165 Verified Breakthroughs: EvolveOR Matches the Public Best on nag and Delivers Eight Updates</h1>
+<p><strong>December 7, 2026</strong></p>
+<blockquote>
+<p><strong>Highlights</strong>: EvolveOR delivered <strong>eight result updates</strong> across <strong>MIPLIB and MINLP</strong>, bringing the V1.1 total to <strong>165 qualifying package-BKS breakthroughs</strong>. Leading the updates, <strong><code>nag</code> reaches the public best of 900</strong>, <code>heatexch_gen1</code> improves further, and <code>minutedispatchstrategy</code> returns with a new qualifying solution found through large-neighborhood search.</p>
+</blockquote>
+<h2>Reaching 900 on nag: Matching the Public Best</h2>
+<p>EvolveOR improved its best objective on <code>nag</code> from <strong>915 to 900</strong>, a further reduction of <strong>1.6393%</strong>. Against the package BKS of <strong>930</strong>, the cumulative improvement reaches <strong>3.2258%</strong>, matching the latest public best.</p>
+<p>The advance came from reformulating the scheduling structure. The agent used <strong>CP-SAT</strong> to represent jobs, execution modes, and resource capacities, searching discrete schedules with interval and cumulative-resource constraints. It then mapped those decisions back into the original MPS model, solved for the continuous variables, and checked the complete solution. This process produced the submission with objective <strong>900</strong>.</p>
+<h2>Pushing Further: From Scheduling Neighborhoods to Continuous Refinement</h2>
+<p>On <code>minutedispatchstrategy</code>, the search started from the supplied feasible solution and used <strong>large-neighborhood fix-and-optimize</strong>: release a subset of binary dispatch variables, fix the remaining discrete decisions to the incumbent, and reoptimize with SCIP.</p>
+<p>The successful branch released <strong>3,000 core binary variables and 400 additional binary variables</strong>, improving the objective to <strong>3109.8979238652983</strong>—better than both the package baseline and the latest public BKS recorded on the site. The solution passed the current checks, restoring the instance to the qualifying breakthrough list.</p>
+<p>Two further updates pushed existing project records lower:</p>
+<ul>
+<li><strong><code>heatexch_gen1</code></strong>: improved from <strong>100501.38920331915</strong> to <strong>100500.00192260214</strong>, reducing the objective by another <strong>~1.387281</strong>. The cumulative improvement over the package and public reference is <strong>35.1177%</strong>.</li>
+<li><strong><code>dws012-01</code></strong>: improved from the current qualifying project best of <strong>82030.52903495633</strong> to <strong>82029.78572667221</strong>, a further reduction of <strong>~0.743308</strong>. The generating method retained the starting integer decisions, reoptimized the continuous variables, and checked output precision and constraint residuals at each refinement step.</li>
+</ul>
+<p>The progress on <code>heatexch_gen1</code> combined topology enumeration with heat-recovery linear programming, followed by numerical refinement near a singular region of the task package’s logarithmic mean temperature difference expression.</p>
+<h2>Expanding Coverage and Advancing Existing Records</h2>
+<p><code>core2586-950</code> enters the project’s qualifying breakthrough list for the first time. <code>sing11</code> and <code>minutedispatchstrategy</code> return with qualifying solutions. Meanwhile, <code>nag</code>, <code>heatexch_gen1</code>, <code>dws012-01</code>, <code>neos-4292145-piako</code>, and <code>hgms62</code> update the project’s best recorded objectives.</p>
+<p>Together, today’s eight updates cover <strong>seven MIPLIB instances and one MINLP instance</strong>.</p>
+<h2>Appendix: Today’s Eight Updates</h2>
+<h3>First-Time Entry and Restored Qualifying Results</h3>
+<div class="report-table"><table>
+<thead>
+<tr>
+<th>Instance</th>
+<th style="text-align: right;">New Objective</th>
+<th style="text-align: right;">Package BKS</th>
+<th style="text-align: right;">Latest Public BKS</th>
+<th style="text-align: right;">Improvement over Package BKS</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core2586-950</code></td>
+<td style="text-align: right;">943.9998</td>
+<td style="text-align: right;">944.0</td>
+<td style="text-align: right;">944.0</td>
+<td style="text-align: right;">0.0000211864%</td>
+<td>First-time breakthrough entry</td>
+</tr>
+<tr>
+<td><code>sing11</code></td>
+<td style="text-align: right;">19108639.43924994</td>
+<td style="text-align: right;">19108639.439249985</td>
+<td style="text-align: right;">19108302.20044156</td>
+<td style="text-align: right;">~2.355×10⁻¹³%</td>
+<td>Restored qualifying result</td>
+</tr>
+<tr>
+<td><code>minutedispatchstrategy</code></td>
+<td style="text-align: right;">3109.8979238652983</td>
+<td style="text-align: right;">3109.9034777596557</td>
+<td style="text-align: right;">3109.903477759654</td>
+<td style="text-align: right;">0.0001785874%</td>
+<td>Restored qualifying result</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Improved Project Bests</h3>
+<div class="report-table"><table>
+<thead>
+<tr>
+<th>Instance</th>
+<th style="text-align: right;">New Objective</th>
+<th style="text-align: right;">Previous Project Best</th>
+<th style="text-align: right;">Package BKS</th>
+<th style="text-align: right;">Latest Public BKS</th>
+<th style="text-align: right;">Improvement over Package BKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nag</code></td>
+<td style="text-align: right;">900.0</td>
+<td style="text-align: right;">915.0</td>
+<td style="text-align: right;">930.0</td>
+<td style="text-align: right;">900.0</td>
+<td style="text-align: right;">3.225806%</td>
+</tr>
+<tr>
+<td><code>heatexch_gen1</code></td>
+<td style="text-align: right;">100500.00192260214</td>
+<td style="text-align: right;">100501.38920331915</td>
+<td style="text-align: right;">154895.933</td>
+<td style="text-align: right;">154895.933</td>
+<td style="text-align: right;">35.117727%</td>
+</tr>
+<tr>
+<td><code>dws012-01</code></td>
+<td style="text-align: right;">82029.78572667221</td>
+<td style="text-align: right;">82030.52903495633</td>
+<td style="text-align: right;">82030.53014261137</td>
+<td style="text-align: right;">82030.53014261134</td>
+<td style="text-align: right;">0.0009074864%</td>
+</tr>
+<tr>
+<td><code>neos-4292145-piako</code></td>
+<td style="text-align: right;">29515.499999982305</td>
+<td style="text-align: right;">29515.500000000004</td>
+<td style="text-align: right;">29609.499817221662</td>
+<td style="text-align: right;">19229.99836942454</td>
+<td style="text-align: right;">0.317465%</td>
+</tr>
+<tr>
+<td><code>hgms62</code></td>
+<td style="text-align: right;">-44837.24534668398</td>
+<td style="text-align: right;">-44837.24534668387</td>
+<td style="text-align: right;">-44837.2453431398</td>
+<td style="text-align: right;">-44837.24534668375</td>
+<td style="text-align: right;">~7.905×10⁻⁹%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>All instances above are minimization problems. Improvement over package BKS is calculated as <code>(Package BKS − New Objective) / max(1, |Package BKS|)</code>. Public BKS values follow the website’s December 7, 2026 records. Cumulative counts and previous project bests use the V1.1 qualification criteria. “Restored qualifying result” means an instance returns to the list with a new solution that passes the current checks. <code>sing11</code>, <code>hgms62</code>, and <code>neos-4292145-piako</code> include trailing-digit numerical updates at the original verification precision; the improvement on <code>core2586-950</code> comes from tolerance-scale changes in continuous variables, with the integer covering solution unchanged.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>

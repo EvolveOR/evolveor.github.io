@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>Nine JSP Breakthroughs, Six Fresh Advances | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.1</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1>Nine JSP Breakthroughs, Six Fresh Advances</h1>
+<p><strong>December 8, 2026</strong></p>
+<blockquote><p>EvolveOR records <strong>four new JSP breakthroughs and two improved solutions</strong>, bringing its JSP breakthrough count to <strong>9 instances</strong>. All six updated schedules passed the original task verifiers.</p></blockquote>
+<p><strong><code>dmu79</code> leads the gains</strong>, reducing makespan from the public reference of <strong>6,899 to 6,884</strong>, a <strong>0.2174% improvement</strong>. New breakthroughs also arrive on <strong><code>dmu73</code></strong>, <strong><code>dmu76</code></strong>, and <strong><code>dmu78</code></strong>—the latter two each involving <strong>1,000 operations across 20 machines</strong>.</p>
+<p>EvolveOR also improves its published results on <strong><code>dmu66</code></strong>, from <strong>5,685 to 5,684</strong>, and <strong><code>dmu67</code></strong>, from <strong>5,773 to 5,770</strong>.</p>
+<h2>Searching Beyond Existing Schedules</h2>
+<p>The submitted solver snapshots combine <strong>CP-SAT, large-neighborhood search, and forward and time-reversed scheduling</strong>. For <code>dmu78</code>, the code uses penalties on jobs finishing beyond tighter target deadlines and deliberate changes to machine ordering to explore alternative schedules.</p>
+<h2>Today’s Results</h2>
+<div class="report-table"><table><thead><tr><th>Instance</th><th>New Makespan</th><th>Previous Project Best</th><th>Package BKS</th><th>Public BKS</th><th>Improvement vs. Public BKS</th></tr></thead><tbody>
+<tr><td><code>dmu73</code></td><td><strong>6,129</strong></td><td>—</td><td>6,132</td><td>6,132</td><td><strong>0.0489%</strong></td></tr>
+<tr><td><code>dmu76</code></td><td><strong>6,706</strong></td><td>—</td><td>6,708</td><td>6,708</td><td><strong>0.0298%</strong></td></tr>
+<tr><td><code>dmu78</code></td><td><strong>6,742</strong></td><td>—</td><td>6,744</td><td>6,744</td><td><strong>0.0297%</strong></td></tr>
+<tr><td><code>dmu79</code></td><td><strong>6,884</strong></td><td>—</td><td>6,899</td><td>6,899</td><td><strong>0.2174%</strong></td></tr>
+<tr><td><code>dmu66</code></td><td><strong>5,684</strong></td><td>5,685</td><td>5,690</td><td>5,685</td><td><strong>0.0176%</strong></td></tr>
+<tr><td><code>dmu67</code></td><td><strong>5,770</strong></td><td>5,773</td><td>5,774</td><td>5,774</td><td><strong>0.0693%</strong></td></tr>
+</tbody></table></div>
+<p><em>Lower makespan is better. “—” denotes a newly registered project breakthrough. Public BKS values were checked against <a href="https://github.com/ScheduleOpt/benchmarks/blob/master/jobshop/solutions/bks.json" target="_blank" rel="noopener noreferrer">ScheduleOpt</a> and <a href="https://optimizizer.com/DMU.php" target="_blank" rel="noopener noreferrer">Optimizizer</a> on December 8, 2026.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
