@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Reaches 133 MIPLIB Closures, Proving Exact Optimality on More Than Half the Benchmark | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="evolveor-reaches-133-miplib-closures-proving-exact-optimality-on-more-than-half-the-benchmark">EvolveOR Reaches 133 MIPLIB Closures, Proving Exact Optimality on More Than Half the Benchmark</h1>
+<p><strong>December 17, 2026</strong></p>
+<blockquote><p><strong>Highlights</strong> — EvolveOR has closed another <strong>24 MIPLIB instances</strong> since yesterday’s report, bringing the cumulative total to <strong>133 out of 208 (63.94%)</strong>. With <strong>110 exact optimality proofs</strong>, EvolveOR has now established global optima for more than half of its entire MIPLIB benchmark.</p></blockquote>
+<h2 id="from-60-to-133-closures-in-four-days">From 60 to 133 Closures in Four Days</h2>
+<p>On December 13, EvolveOR reported its first 60 MIPLIB closures. Four days later, that number has more than doubled.</p>
+<p>The latest 24 closures include <strong>19 exact optimality proofs</strong> and <strong>5 certified relative gaps below 10⁻⁶</strong>, bringing the cumulative results to:</p>
+<ul>
+<li><strong>110</strong> exact optima with matching primal and dual bounds.</li>
+<li><strong>19</strong> certified intervals with relative gaps below 10⁻⁶.</li>
+<li><strong>4</strong> proven infeasible instances.</li>
+</ul>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="from-60-to-133-closures-in-four-days">
+<table><thead><tr><th scope="col">Date</th><th scope="col">Additional Closures</th><th scope="col">Total Closed</th><th scope="col">Closure Rate</th></tr></thead>
+<tbody>
+<tr><td>December 13</td><td>60</td><td>60</td><td>28.85%</td></tr>
+<tr><td>December 15</td><td>19</td><td>79</td><td>37.98%</td></tr>
+<tr><td>December 16</td><td>30</td><td>109</td><td>52.40%</td></tr>
+<tr><td><strong>December 17</strong></td><td><strong>24</strong></td><td><strong>133</strong></td><td><strong>63.94%</strong></td></tr>
+</tbody></table></div>
+<p>Yesterday, EvolveOR crossed the halfway mark in total closures. Today, exact optimality proofs alone have reached <strong>52.88%</strong> of the benchmark.</p>
+<h2 id="closing-the-gap-from-both-directions">Closing the Gap from Both Directions</h2>
+<p>Since our previous report, EvolveOR has advanced <strong>61 distinct MIPLIB instances</strong>, strengthening global lower bounds on 60 and establishing new or improved zero-tolerance feasible solutions on 15.</p>
+<p>Among the 24 newly closed instances, 16 reached closure by certifying existing feasible solutions. The remaining eight also required new or improved feasible solutions.</p>
+<p>Several results stand out:</p>
+<ul>
+<li><strong><code>neos-4230265-orari</code></strong> — reduced the feasible objective from <strong>72,829.2 to 65,572.8</strong>, a 9.96% improvement, while raising the global lower bound from 21,000 to the same value.</li>
+<li><strong><code>dws012-03</code></strong> — raised the global lower bound from approximately <strong>6,514.57 to 139,953.40</strong>, establishing exact optimality alongside <code>dws012-01</code> and <code>dws012-02</code>.</li>
+<li><strong><code>polygonpack4-15</code></strong> — improved the feasible objective to <strong>−63,613,612.411257</strong> and established a matching lower bound.</li>
+<li><strong><code>nj1</code>, <code>nj2</code> and <code>nj3</code></strong> — independently established the same exact optimum of <strong>370.3666467488</strong> across all three instances.</li>
+</ul>
+<h2 id="proving-8-696-is-optimal-on-pb-gfrd-pnc">Proving 8,696 Is Optimal on <code>pb-gfrd-pnc</code></h2>
+<p>With 27,888 binary variables, <code>pb-gfrd-pnc</code> already had a feasible solution worth 8,696. The challenge was proving that no better solution existed.</p>
+<p>EvolveOR exploited the integral cost structure to reduce the remaining question to whether any feasible solution could achieve an objective of 8,695 or less.</p>
+<p>By reconstructing both network layers, developing a dynamic programming formulation and verifying pricing bounds, EvolveOR narrowed the remaining search space. An exhaustive branch search then eliminated every possibility below 8,696.</p>
+<p>The global lower bound rose from <strong>8,398 to 8,696</strong>, closing the entire optimality gap.</p>
+<h2 id="eliminating-15-912-assignments-on-nag">Eliminating 15,912 Assignments on <code>nag</code></h2>
+<p>On <code>nag</code>, the previous global lower bound stood at 615, well below the known feasible objective of 900.</p>
+<p>EvolveOR constructed an exact discrete projection that reduced the search below 900 to <strong>15,912 candidate assignments</strong>. Exhaustive joint occupancy checks eliminated every remaining candidate.</p>
+<p>The result established <strong>900 as the exact global optimum</strong>.</p>
+<h2 id="the-remaining-75">The Remaining 75</h2>
+<p>Progress continues across the 75 remaining instances.</p>
+<p>On <code>lr1dr04vc05v17a-t360</code>, simultaneous improvements to both bounds reduced the absolute optimality gap by <strong>88.96%</strong>. On <code>r4l4-02-tree-bounds-50</code>, EvolveOR improved the feasible objective by <strong>1,240,959</strong> while strengthening the global lower bound by more than <strong>7.53 million</strong>.</p>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="the-remaining-75">
+<table><thead><tr><th scope="col">MIPLIB Progress</th><th scope="col">Instances</th><th scope="col">Coverage</th></tr></thead>
+<tbody>
+<tr><td>Exact optimality</td><td>110</td><td>52.88%</td></tr>
+<tr><td>Certified relative gap below 10⁻⁶</td><td>19</td><td>9.13%</td></tr>
+<tr><td>Proven infeasibility</td><td>4</td><td>1.92%</td></tr>
+<tr><td><strong>Total closed</strong></td><td><strong>133</strong></td><td><strong>63.94%</strong></td></tr>
+<tr><td>Remaining open</td><td>75</td><td>36.06%</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="appendix-a-24-new-miplib-closures">Appendix A · 24 New MIPLIB Closures</h2>
+<h3 id="exact-optimality-19-instances">Exact Optimality (19 Instances)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="exact-optimality-19-instances">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Lower Bound</th><th scope="col">Proven Optimum</th></tr></thead>
+<tbody>
+<tr><td><code>dws012-01</code></td><td>5,000.06415021</td><td>82,030.55222224</td></tr>
+<tr><td><code>dws012-02</code></td><td>9,423.65950937</td><td>119,443.31072434</td></tr>
+<tr><td><code>dws012-03</code></td><td>6,514.56624730</td><td>139,953.39615344</td></tr>
+<tr><td><code>gsvm2rl11</code></td><td>996.77275389</td><td>18,121.63800478</td></tr>
+<tr><td><code>gsvm2rl9</code></td><td>1,602.45855847</td><td>7,438.18116777</td></tr>
+<tr><td><code>lr1dr02vc05v8a-t360</code></td><td>120,706.32647450</td><td>121,524.58600540</td></tr>
+<tr><td><code>nag</code></td><td>615</td><td>900</td></tr>
+<tr><td><code>neos-1423785</code></td><td>−998.34666688</td><td>21,893.33334332</td></tr>
+<tr><td><code>neos-2974461-ibar</code></td><td>299,896,396.771</td><td>468,906,174.771</td></tr>
+<tr><td><code>neos-4230265-orari</code></td><td>21,000</td><td>65,572.8</td></tr>
+<tr><td><code>nj1</code></td><td>100.192354498</td><td>370.3666467488</td></tr>
+<tr><td><code>nj2</code></td><td>119.48026733</td><td>370.3666467488</td></tr>
+<tr><td><code>nj3</code></td><td>168.68774986</td><td>370.3666467488</td></tr>
+<tr><td><code>ns1856153</code></td><td>20.84245545</td><td>34.01697313</td></tr>
+<tr><td><code>ns1904248</code></td><td>12.931251849</td><td>35.26253512</td></tr>
+<tr><td><code>pb-gfrd-pnc</code></td><td>8,398</td><td>8,696</td></tr>
+<tr><td><code>polygonpack4-15</code></td><td>−114,011,421</td><td>−63,613,612.41125690</td></tr>
+<tr><td><code>rmine21</code></td><td>−10,679.23256708</td><td>−10,619.042379</td></tr>
+<tr><td><code>shs1042</code></td><td>9,455.52582538</td><td>11,070.70166160</td></tr>
+</tbody></table></div>
+<h3 id="certified-relative-gaps-below-10-5-instances">Certified Relative Gaps Below 10⁻⁶ (5 Instances)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="certified-relative-gaps-below-10-5-instances">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Feasible Upper Bound</th><th scope="col">Proven Lower Bound</th><th scope="col">Relative Gap</th></tr></thead>
+<tbody>
+<tr><td><code>bab3</code></td><td>−656,214.9542</td><td>−656,214.95420159</td><td>2.423 × 10⁻¹²</td></tr>
+<tr><td><code>nb10tb</code></td><td>13,796,451,833.34</td><td>13,796,439,085.258944</td><td>9.240 × 10⁻⁷</td></tr>
+<tr><td><code>shs1014</code></td><td>22,671.197429768</td><td>22,671.197429518</td><td>1.104 × 10⁻¹¹</td></tr>
+<tr><td><code>snp-06-004-052</code></td><td>1,869,531,794.244977</td><td>1,869,530,133.223736</td><td>8.885 × 10⁻⁷</td></tr>
+<tr><td><code>snp-10-004-052</code></td><td>5,906,642,753.448205</td><td>5,906,638,217.607961</td><td>7.679 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b-additional-primal-improvements-on-open-instances">Appendix B · Additional Primal Improvements on Open Instances</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-b-additional-primal-improvements-on-open-instances">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Feasible Objective</th><th scope="col">New Feasible Objective</th></tr></thead>
+<tbody>
+<tr><td><code>bharat</code></td><td>3,907,818.92775971</td><td>3,907,818.92755618</td></tr>
+<tr><td><code>lr1dr04vc05v17a-t360</code></td><td>251,379.83921389</td><td>248,456.78453292</td></tr>
+<tr><td><code>lr1dr12vc10v70b-t360</code></td><td>989,763.09599353</td><td>989,762.99599353</td></tr>
+<tr><td><code>momentum3</code></td><td>167,407.90715983</td><td>167,406.54583807</td></tr>
+<tr><td><code>r4l4-02-tree-bounds-50</code></td><td>499,012,559</td><td>497,771,600</td></tr>
+<tr><td><code>snp-04-052-052</code></td><td>880,645,563.705423</td><td>880,645,386.056423</td></tr>
+<tr><td><code>snp-10-052-052</code></td><td>6,058,812,711.208740</td><td>6,058,426,801.572986</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All instances listed above are minimization problems. Exact optimality requires equality between verified primal and dual bounds. Certified relative gaps are calculated as (U − L) / |U| using exact arithmetic. All feasible solutions in these tables satisfy zero-tolerance feasibility and integrality checks. Numerical values are rounded for display.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
