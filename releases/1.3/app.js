@@ -171,6 +171,7 @@ function drawMiplib(progress) {
     dot.tabIndex = i === 0 ? 0 : -1;
     dot.onpointerenter = () => inspect(i);
     dot.onfocus = () => inspect(i);
+    dot.dataset.evItem = "miplib/" + p.name;
     dot.onclick = () => moveTo(i);
     grid.append(dot);
   });
@@ -480,6 +481,7 @@ function instanceCell(r, open, progress) {
   const name = el("td", null, "instance-name"), toggle = el("button", r.name, "inst");
   toggle.type = "button";
   toggle.setAttribute("aria-expanded", String(open));
+  toggle.dataset.evItem = ident;
   toggle.onclick = () => {
     query.open = open ? "" : ident;
     render();
@@ -675,7 +677,10 @@ async function checkVersion() {
   // Each version directory serves its own manifest, including the active version.
   try {
     const response = await fetch("version.json", { cache: "no-store" });
-    if (response.ok && (await response.json()).version !== snapshot.version) location.reload();
+    if (response.ok && (await response.json()).version !== snapshot.version) {
+      try { sessionStorage.setItem("evolveor.versionReload", String(Date.now() + 30000)); } catch {}
+      location.reload();
+    }
   } catch (_) { /* Keep the current complete snapshot available offline. */ }
 }
 setInterval(checkVersion, 60000);

@@ -359,3 +359,24 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
   .instance-name .optimal-actions { margin-top:0 }
   .optimal-actions .primal-file { min-height:30px; padding:2px 8px }
 }
+
+/* GitHub Pages traffic summary */
+.ev-release{display:flex;align-items:center;gap:14px;flex:none}
+.ev-release .release-picker,.ev-release .report-release{margin:0}
+.nav .partners+.ev-release{margin-left:auto}
+.ev-views:not([hidden]){display:inline-flex;align-items:center;gap:6px;border-left:1px solid var(--line);padding-left:14px;font-size:.88rem;color:#514e61;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-views svg{color:#705381}
+@media(max-width:1280px){header .nav{flex-wrap:wrap;padding:10px 0;gap:10px 16px}header .nav nav{gap:15px}.ev-release{margin-left:auto}}
+@media(max-width:680px){header .nav{gap:8px 10px}header .nav nav{flex:1 0 100%;justify-content:space-between;gap:5px}.ev-release{gap:10px}.ev-views:not([hidden]){padding-left:10px;font-size:.8rem}.ev-release select{min-width:0}.ev-release:has(.release-picker){flex:1 0 100%;justify-content:space-between}.ev-release .release-picker{min-width:0}}
+@media(max-width:380px){.ev-release .release-picker span{display:none}}
+footer .wrap{flex-wrap:wrap;gap:12px 18px}
+.ev-traffic{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 14px;font-size:.8rem}
+.ev-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-count b{margin-left:3px}
+.ev-count span{margin:0 5px;color:#95879c}
+.ev-traffic details{position:relative}
+.ev-traffic summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.ev-traffic summary::-webkit-details-marker{display:none}
+.ev-traffic details div{background:#fff;color:#454258;line-height:1.5;position:absolute;bottom:calc(100% + 8px);right:0;width:min(300px,85vw);padding:16px;box-shadow:0 6px 22px #1c133120;border:1px solid #dfdce7;border-radius:10px;text-align:left;z-index:3}
+.ev-traffic button{display:block;color:#513171;font:inherit;font-weight:600;padding:8px 0 0;background:none;border:0;cursor:pointer;text-decoration:underline}
+@media(max-width:860px){footer .wrap .ev-traffic{order:3;width:100%}.ev-traffic details{position:static}.ev-traffic{position:relative}.ev-traffic details div{right:50%;transform:translateX(50%)}}
