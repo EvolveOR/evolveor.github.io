@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://8.133.236.211/v1/; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Closes 141 of 208 MIPLIB Instances, Passing the Two-Thirds Mark | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"><script defer src="../analytics.js"></script></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="evolveor-closes-141-of-208-miplib-instances-passing-the-two-thirds-mark">EvolveOR Closes 141 of 208 MIPLIB Instances, Passing the Two-Thirds Mark</h1>
+<p><strong>December 18, 2026</strong></p>
+<blockquote><p>Since our December 17 report, EvolveOR has advanced <strong>75 distinct MIPLIB instances</strong>. Eight new closures bring the total to <strong>141 of 208 (67.79%)</strong>, alongside <strong>9 first-time BKS breakthroughs</strong> and <strong>24 improved solutions</strong>.</p></blockquote>
+<h2 id="eight-new-closures-five-exact-optima">Eight New Closures, Five Exact Optima</h2>
+<p>EvolveOR proved exact optimality on five more instances and certified relative gaps below 10⁻⁶ on three others. The 141 closures now comprise <strong>115 exact optima</strong>, <strong>22 certified gaps below 10⁻⁶</strong> and <strong>4 proofs of infeasibility</strong>.</p>
+<p>On five of the eight newly closed instances, EvolveOR already had the feasible solution. The decisive advance came from raising the lower bound.</p>
+<h3 id="how-890-relative-positions-settled-graphdraw-mainerd">How 890 Relative Positions Settled <code>graphdraw-mainerd</code></h3>
+<p>A feasible layout cost <strong>38,842</strong>, but the lower bound stood at <strong>38,030</strong>. Could rearranging the rectangles bring the cost down?</p>
+<p>Two cycles in the layout share an edge between rectangles 8 and 25. Using symmetry and a bound on the length of that edge, EvolveOR narrowed the search to <strong>890 possible relative positions</strong> of the two rectangles. An initial test ruled out 281. For the remaining 609, EvolveOR bounded the cost of both cycles together, counting the shared edge only once. None could yield a cheaper layout. The lower bound rose to <strong>38,842</strong>, proving the layout optimal.</p>
+<h2 id="narrowing-the-gap-from-both-ends">Narrowing the Gap from Both Ends</h2>
+<p>Across the 208 instances, EvolveOR strengthened <strong>47 lower bounds</strong> and established <strong>10 new or improved feasible solutions</strong> under zero-tolerance checks. Eight instances appear in both counts, bringing the total to <strong>49 distinct instances</strong>.</p>
+<p>On <code>neos-5151569-mologa</code>, a proof covering 27 cases raised the lower bound by <strong>345,349.89</strong>. A separately verified solution cut the feasible objective by <strong>25,367.00</strong>. Together, these gains reduced the absolute gap from <strong>616,351.76 to 245,634.88</strong>, a <strong>60.15%</strong> reduction. On <code>snp-10-052-052</code>, the gap narrowed by <strong>52.46%</strong>.</p>
+<h2 id="nine-first-time-breakthroughs-and-24-better-solutions">Nine First-Time Breakthroughs and 24 Better Solutions</h2>
+<p>With the solution checker set to a tolerance of 10⁻⁵, EvolveOR beat the package baseline for the first time on <strong>nine more MIPLIB instances</strong>. All nine also surpassed the MIPLIB v38 public reference. On <code>neos-4562542-watut</code>, the objective fell from <strong>5,684 to 5,578.245</strong>, a <strong>1.86%</strong> improvement.</p>
+<p>Among the 24 improved project records, the objective fell by <strong>19,156.38</strong> on <code>snp-06-004-052</code> and by <strong>2,351.92</strong> on <code>neos-5044663-wairoa</code>. On <code>fastxgemm-n3r22s4t6</code>, it fell by <strong>0.70%</strong>.</p>
+<p>EvolveOR now beats <strong>174 of 208</strong> MIPLIB package baselines. Across all four benchmarks, that brings the total to <strong>258 of 555</strong>, with <strong>224 results ahead of the public references and 14 tied</strong>.</p>
+<hr>
+<h2 id="appendix-a-eight-new-miplib-closures">Appendix A · Eight New MIPLIB Closures</h2>
+<h3 id="exact-optimality-5">Exact optimality (5)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="exact-optimality-5">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous lower bound</th><th scope="col">Proven optimum</th></tr></thead>
+<tbody>
+<tr><td><code>eva1aprime5x5opt</code></td><td>−497.21788948</td><td>−17.9480756</td></tr>
+<tr><td><code>eva1aprime6x6opt</code></td><td>−495.49242973</td><td>−18.10099528</td></tr>
+<tr><td><code>graphdraw-mainerd</code></td><td>38,030</td><td>38,842</td></tr>
+<tr><td><code>gsvm2rl12</code></td><td>11</td><td>21.90385636</td></tr>
+<tr><td><code>milo-v13-4-3d-4-0</code></td><td>40,084.98979109</td><td>358,152.26219371</td></tr>
+</tbody></table></div>
+<h3 id="certified-relative-gaps-below-10-3">Certified relative gaps below 10⁻⁶ (3)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="certified-relative-gaps-below-10-3">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Lower bound</th><th scope="col">Feasible objective</th><th scope="col">Relative gap</th></tr></thead>
+<tbody>
+<tr><td><code>bharat</code></td><td>3,907,815.33865007</td><td>3,907,818.92755618</td><td>9.18391 × 10⁻⁷</td></tr>
+<tr><td><code>ger50-17-trans-dfn-3t</code></td><td>3,968.4295</td><td>3,968.4334</td><td>9.82756 × 10⁻⁷</td></tr>
+<tr><td><code>supportcase38</code></td><td>32,559.16000444</td><td>32,559.19117472</td><td>9.57342 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b-41-further-miplib-instances-with-tighter-bounds">Appendix B · 41 Further MIPLIB Instances with Tighter Bounds</h2>
+<h3 id="stronger-lower-bounds-39">Stronger lower bounds (39)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="stronger-lower-bounds-39">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous lower bound</th><th scope="col">New lower bound</th></tr></thead>
+<tbody>
+<tr><td><code>bley_xs1</code></td><td>2,966,770.17577154</td><td>3,777,000</td></tr>
+<tr><td><code>bley_xs1noM</code></td><td>3,021,156.53</td><td>3,777,000</td></tr>
+<tr><td><code>comp12-2idx</code></td><td>181</td><td>247</td></tr>
+<tr><td><code>dano3mip</code></td><td>602.64583333</td><td>602.75</td></tr>
+<tr><td><code>dc1l</code></td><td>1,750,137.89113054</td><td>1,750,147.74354486</td></tr>
+<tr><td><code>ds-big</code></td><td>87.44289354</td><td>179.70048202</td></tr>
+<tr><td><code>ger50-17-ptp-pop-3t</code></td><td>5,216</td><td>5,217</td></tr>
+<tr><td><code>graphdraw-grafo2</code></td><td>66,466.5</td><td>66,832.5</td></tr>
+<tr><td><code>graphdraw-opmanager</code></td><td>75,145.5</td><td>94,309.5</td></tr>
+<tr><td><code>ivu06</code></td><td>135.96134224</td><td>135.96297176</td></tr>
+<tr><td><code>lr2-22dr3-333vc4v17a-t60</code></td><td>−71,869.35190212</td><td>−37,027.71293566</td></tr>
+<tr><td><code>momentum3</code></td><td>136,977.025437</td><td>160,187.780038</td></tr>
+<tr><td><code>n3700</code></td><td>1,169,688</td><td>1,170,688</td></tr>
+<tr><td><code>n3705</code></td><td>1,159,422</td><td>1,160,022</td></tr>
+<tr><td><code>n3707</code></td><td>1,138,625</td><td>1,139,205</td></tr>
+<tr><td><code>n3709</code></td><td>1,160,165</td><td>1,161,265</td></tr>
+<tr><td><code>n370b</code></td><td>1,175,494</td><td>1,176,944</td></tr>
+<tr><td><code>neos-1420546</code></td><td>22,764.40094127</td><td>22,767.5315171</td></tr>
+<tr><td><code>neos-5041822-cockle</code></td><td>5,617,325.71165454</td><td>5,714,624.15269296</td></tr>
+<tr><td><code>neos-5151569-mologa</code></td><td>686,110,619.893154</td><td>686,455,969.78599441</td></tr>
+<tr><td><code>neos-848198</code></td><td>50,083</td><td>50,096</td></tr>
+<tr><td><code>ns1690781</code></td><td>−931.54091296</td><td>−930.649999</td></tr>
+<tr><td><code>rmine11</code></td><td>−2,509.46379022</td><td>−2,509.3201102</td></tr>
+<tr><td><code>rmine13</code></td><td>−3,496.64299014</td><td>−3,496.42465532</td></tr>
+<tr><td><code>rmine15</code></td><td>−5,026.17316433</td><td>−5,024.88449162</td></tr>
+<tr><td><code>rmine25</code></td><td>−15,570.12137679</td><td>−15,569.03453763</td></tr>
+<tr><td><code>s82</code></td><td>−33.81675465</td><td>−33.81672516</td></tr>
+<tr><td><code>scpm1</code></td><td>419</td><td>420</td></tr>
+<tr><td><code>sct1</code></td><td>−200.2188429</td><td>−199.9799284</td></tr>
+<tr><td><code>set3-09</code></td><td>1,263.07797351</td><td>67,785.273445</td></tr>
+<tr><td><code>set3-16</code></td><td>9,916.80856159</td><td>50,855.347254</td></tr>
+<tr><td><code>siena1</code></td><td>10,185,450.0548435</td><td>10,185,595.72000907</td></tr>
+<tr><td><code>snp-04-052-052</code></td><td>880,592,642.83680113</td><td>880,600,163.52351</td></tr>
+<tr><td><code>snp-10-052-052</code></td><td>6,058,234,120.87046233</td><td>6,058,312,764.40458835</td></tr>
+<tr><td><code>splan1</code></td><td>−829,736.45298757</td><td>−201,905.88576315</td></tr>
+<tr><td><code>stockholm</code></td><td>117</td><td>118</td></tr>
+<tr><td><code>supportcase39</code></td><td>−1,085,224.33086788</td><td>−1,085,223.43139792</td></tr>
+<tr><td><code>tokyometro</code></td><td>4,808.56430037</td><td>7,646.3</td></tr>
+<tr><td><code>z26</code></td><td>−1,226</td><td>−1,225</td></tr>
+</tbody></table></div>
+<h3 id="new-or-improved-zero-tolerance-feasible-solutions-7">New or improved zero-tolerance feasible solutions (7)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="new-or-improved-zero-tolerance-feasible-solutions-7">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous upper bound</th><th scope="col">New upper bound</th></tr></thead>
+<tbody>
+<tr><td><code>neos-5041822-cockle</code></td><td>—</td><td>5,724,245.70446761</td></tr>
+<tr><td><code>neos-5151569-mologa</code></td><td>686,726,971.65770749</td><td>686,701,604.66268406</td></tr>
+<tr><td><code>rwth-timetable</code></td><td>772,259</td><td>770,804</td></tr>
+<tr><td><code>scpn2</code></td><td>490</td><td>485</td></tr>
+<tr><td><code>sct1</code></td><td>−188.23659186</td><td>−188.25344208</td></tr>
+<tr><td><code>snp-04-052-052</code></td><td>880,645,386.05642295</td><td>880,645,323.69542295</td></tr>
+<tr><td><code>snp-10-052-052</code></td><td>6,058,426,801.5729859</td><td>6,058,404,364.99225353</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>Five instances appear in both tables in Appendix B. The bounds in Appendices A and B are displayed to at most eight decimal places. Closure tests use the unrounded values on the original decimal models. A dash indicates that no prior zero-tolerance solution was recorded.</em></p>
+<h2 id="appendix-c-33-miplib-solution-updates-at-10-tolerance">Appendix C · 33 MIPLIB Solution Updates at 10⁻⁵ Tolerance</h2>
+<h3 id="first-time-package-bks-breakthroughs-9">First-time package BKS breakthroughs (9)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="first-time-package-bks-breakthroughs-9">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">New objective</th><th scope="col">Package BKS</th><th scope="col">Public BKS</th><th scope="col">Gain vs. public BKS</th></tr></thead>
+<tbody>
+<tr><td><code>cvrpa-n64k9vrpi</code></td><td>1400.999995</td><td>1401.0</td><td>1401.0</td><td>3.569e-7%</td></tr>
+<tr><td><code>neos-4562542-watut</code></td><td>5578.245205749594</td><td>5684.0</td><td>5684</td><td>1.86057%</td></tr>
+<tr><td><code>ns1631475</code></td><td>11099.999995</td><td>11100.0</td><td>11100</td><td>4.505e-8%</td></tr>
+<tr><td><code>pb-gfrd-pnc</code></td><td>8692.828738773504</td><td>8754.0</td><td>8696.0</td><td>0.036468%</td></tr>
+<tr><td><code>ramos3</code></td><td>185.99813999999952</td><td>186.0</td><td>186.0</td><td>0.001%</td></tr>
+<tr><td><code>seqsolve1</code></td><td>4276.914494999989</td><td>4277.0</td><td>4277.0</td><td>0.001999%</td></tr>
+<tr><td><code>sorrell7</code></td><td>-198.0185000000049</td><td>-198.0</td><td>-198.0</td><td>0.009343%</td></tr>
+<tr><td><code>tpl-tub-ws1617</code></td><td>120789.91151256138</td><td>121064.0</td><td>121064.0</td><td>0.2264%</td></tr>
+<tr><td><code>xmas10</code></td><td>-497.00281839012837</td><td>-497.0</td><td>-497.0</td><td>0.000567%</td></tr>
+</tbody></table></div>
+<h3 id="improved-project-records-24">Improved project records (24)</h3>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="improved-project-records-24">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">New objective</th><th scope="col">Previous project best</th><th scope="col">Package BKS</th><th scope="col">Public BKS</th><th scope="col">Gain vs. previous best</th></tr></thead>
+<tbody>
+<tr><td><code>bmocbd3</code></td><td>-373596900.55666053</td><td>-373596567.2034229</td><td>-373565847.2225231</td><td>-373596215.4434082</td><td>8.923e-5%</td></tr>
+<tr><td><code>fastxgemm-n3r22s4t6</code></td><td>1141.8998883868605</td><td>1149.9999969989879</td><td>1150.0</td><td>1150</td><td>0.704357%</td></tr>
+<tr><td><code>fhnw-schedule-paira200</code></td><td>-19.371030153003503</td><td>-19.37103004610865</td><td>-19.369961204645204</td><td>-19.369961204645204</td><td>5.518e-7%</td></tr>
+<tr><td><code>graphdraw-mainerd</code></td><td>38841.785369999874</td><td>38841.98982101017</td><td>38841.9999999991</td><td>38841.9999999991</td><td>0.000526%</td></tr>
+<tr><td><code>gsvm2rl11</code></td><td>18118.761669451756</td><td>18118.76166945443</td><td>18121.6376441351</td><td>18121.6376441351</td><td>1.476e-11%</td></tr>
+<tr><td><code>ivu06-big</code></td><td>136.6109656196826</td><td>136.61233150299995</td><td>136.612331743</td><td>136.612331743</td><td>0.001%</td></tr>
+<tr><td><code>milo-v12-6-r1-75-1</code></td><td>1153744.995278367</td><td>1153756.3954518847</td><td>1153756.39820567</td><td>1153756.39820567</td><td>0.000988%</td></tr>
+<tr><td><code>nag</code></td><td>896.9404923012754</td><td>899.9999890000008</td><td>930.0</td><td>900.0</td><td>0.339944%</td></tr>
+<tr><td><code>neos-4355351-swalm</code></td><td>33.18140284299478</td><td>33.18140284299691</td><td>33.45763</td><td>33.45757454008309</td><td>6.419e-12%</td></tr>
+<tr><td><code>neos-4647032-veleka</code></td><td>27213.354361040743</td><td>27213.567408488867</td><td>27214.48010000017</td><td>27214.4801</td><td>0.000783%</td></tr>
+<tr><td><code>neos-5044663-wairoa</code></td><td>4646537.217692167</td><td>4648889.133239317</td><td>4654484.555290671</td><td>4654484.555290672</td><td>0.050591%</td></tr>
+<tr><td><code>neos-5266653-tugela</code></td><td>65143.437868233894</td><td>65144.089305126996</td><td>65257.573990387</td><td>65144.08930912699</td><td>0.001%</td></tr>
+<tr><td><code>ns1456591</code></td><td>986.8302943474085</td><td>986.8303074528559</td><td>988.1405440676191</td><td>988.1405440676191</td><td>1.328e-6%</td></tr>
+<tr><td><code>ns1690781</code></td><td>-939.3703466514249</td><td>-930.3530425127416</td><td>-928.0853470314722</td><td>-929.7106224059996</td><td>0.969235%</td></tr>
+<tr><td><code>ns1828997</code></td><td>7.958839999999844</td><td>7.958840000041237</td><td>8.0</td><td>7.99999999999967</td><td>5.201e-10%</td></tr>
+<tr><td><code>ns930473</code></td><td>821077.574564294</td><td>821271.7833960012</td><td>821466.0</td><td>821466</td><td>0.023647%</td></tr>
+<tr><td><code>rmine11</code></td><td>-2508.404144006944</td><td>-2508.404144000105</td><td>-2508.4041440000037</td><td>-2508.404144</td><td>2.726e-10%</td></tr>
+<tr><td><code>rmine25</code></td><td>-15543.145728471576</td><td>-15543.14147200036</td><td>-15543.100312</td><td>-15543.100312</td><td>2.738e-5%</td></tr>
+<tr><td><code>rocII-10-11</code></td><td>-11.802591598056193</td><td>-11.800774665850366</td><td>-11.793992742804342</td><td>-11.80052120833255</td><td>0.015397%</td></tr>
+<tr><td><code>s82</code></td><td>-33.8004626412949</td><td>-33.79958481649336</td><td>-33.79954881685328</td><td>-33.79954881685328</td><td>0.002597%</td></tr>
+<tr><td><code>sct1</code></td><td>-188.28049917671794</td><td>-188.26674805772674</td><td>-187.52765083903063</td><td>-188.2365918595863</td><td>0.007304%</td></tr>
+<tr><td><code>sct5</code></td><td>-228.16131708553635</td><td>-228.1458944555559</td><td>-228.1314544555559</td><td>-228.1314544555559</td><td>0.00676%</td></tr>
+<tr><td><code>snp-06-004-052</code></td><td>1869512637.8606367</td><td>1869531794.2448807</td><td>1869531794.2727761</td><td>1869531794.244977</td><td>0.001025%</td></tr>
+<tr><td><code>snp-10-052-052</code></td><td>6059078215.185606</td><td>6059081343.3125725</td><td>6059860690.259981</td><td>6059084186.985547</td><td>5.163e-5%</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All objectives are minimized. Relative improvement is the decrease divided by the absolute value of the reference objective. The public column uses the reference recorded for this release. The changes on <code>gsvm2rl11</code>, <code>neos-4355351-swalm</code>, <code>ns1828997</code> and <code>rmine11</code> are last-digit updates at the recorded precision.</em></p>
+<p class="report-note"><em>Appendix C reports solutions accepted at 10⁻⁵ tolerance. A value below an exact optimum under these checks does not change the zero-tolerance optimum. Seven of the 33 instances also appear in Appendices A or B, bringing the total across all three appendices to 75 distinct instances.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
