@@ -104,13 +104,16 @@ function drawBenchmark(family) {
   line.append(el("span", familyName[family], "chart-name"), track, count);
   $("chart").append(line);
 }
+// Count the instance once even when both submissions beat the v38 baseline.
+const hasMipPrimalGain = p => p.toleranceGain || p.primalGain;
+
 function drawMiplib(progress) {
   const labels = {
     primal: "Primal gains", dual: "Dual gains", optimal: "Optimal",
     infeasible: "Infeasible"
   };
   const definitions = {
-    primal: "Beat the MIPLIB v38 BKS under the 10⁻⁵ feasibility checks",
+    primal: "Beat the MIPLIB v38 BKS at either 10⁻⁵ or zero tolerance",
     dual: "Improved the initial lower bound on the original model",
     optimal: "Zero-tolerance primal and dual with a relative gap below 10⁻⁶",
     infeasible: "Proved infeasible on the exact model"
@@ -118,7 +121,9 @@ function drawMiplib(progress) {
   const order = ["optimal", "infeasible", "primal", "both", "dual", "unresolved"];
   // Assign one position per instance. Gains remain independent of proof status.
   const points = rows.filter(r => r.family === "miplib").map(r => {
-    const { status, dualImproved: dual, toleranceGain: primal } = progress[r.name];
+    const result = progress[r.name];
+    const { status, dualImproved: dual } = result;
+    const primal = hasMipPrimalGain(result);
     const gain = primal && dual ? "both" : primal ? "primal" : dual ? "dual" : "unresolved";
     const kind = status === "unresolved" ? gain : status;
     const description = [labels[status], primal && "Primal gain", dual && "Dual gain"].filter(Boolean).join(" · ") || "No gain";
@@ -309,6 +314,7 @@ const mipFilters = {
   "mip-optimal": ["Optimal", p => p.status === "optimal"],
   "mip-exact": ["Exact solutions", (_, r) => !!assignmentFor(r)],
   "mip-infeasible": ["Infeasible", p => p.status === "infeasible"],
+  "mip-primal-any": ["Primal gains · 10⁻⁵ or 0", hasMipPrimalGain],
   "mip-tolerant": ["Primal gains · 10⁻⁵", p => p.toleranceGain],
   "mip-primal": ["Primal gains · 0", p => p.primalGain],
   "mip-dual": ["Dual gains · 0", p => p.dualImproved],
