@@ -320,6 +320,8 @@ const mipFilters = {
   "mip-dual": ["Dual gains · 0", p => p.dualImproved],
   "mip-feasible": ["All zero-tolerance primals", p => p.primal != null]
 };
+const cvFilter = new Option("CVRPLib · Published BKS", "cvrp-published");
+if (rows.some(r => r.cvrplibCollection)) $("status").append(cvFilter);
 const mipOptions = el("optgroup");
 mipOptions.label = "MIPLIB results";
 if (hasMipMap) {
@@ -422,6 +424,12 @@ function details(r) {
     pair("MIPLIB collection", sourceLink({name: "No EvolveOR submission found · " + dateLabel(r.miplibCollection.checked_at), url: r.miplibCollection.url}));
     pair("Listing meaning", "No entry credited to Caihua Chen / EvolveOR was found on the checked page. This is not an official rejection or a feasibility verdict. Project verification is recorded separately.");
   }
+  if (r.cvrplibCollection) {
+    const c = r.cvrplibCollection;
+    pair("CVRPLib record", sourceLink({name: "Chengxi She / EvolveOR · " + dateLabel(c.published_at), url: c.url}));
+    pair("BKS at publication", objective(c.previous) + " → " + objective(c.objective));
+    pair("CVRPLib standing", c.current_best ? "Best known on " + dateLabel(c.checked_at) : "Previously held the BKS");
+  }
   for (const record of r.publicRecords) {
     const value = el("span");
     value.append(sourceLink(record), document.createTextNode(" · " + objective(record.objective)));
@@ -519,6 +527,14 @@ function instanceCell(r, open, progress) {
   } else if (r.miplibCollection) {
     const badge = el("span", "No EvolveOR listing", "miplib-badge unlisted");
     badge.title = "No submission credited to Caihua Chen / EvolveOR on the checked MIPLIB page · " + dateLabel(r.miplibCollection.checked_at) + ". Listing status does not determine feasibility or explain why a result is absent.";
+    name.append(badge);
+  }
+  if (r.cvrplibCollection) {
+    const c = r.cvrplibCollection;
+    const badge = sourceLink({name: c.current_best ? "CVRPLib · Best known" : "CVRPLib · Listed", url: c.url});
+    badge.className = "miplib-badge";
+    badge.title = "EvolveOR · " + dateLabel(c.published_at) + " · " + objective(c.previous) + " → " + objective(c.objective);
+    badge.setAttribute("aria-label", r.name + " · " + badge.textContent + " · View official bound history");
     name.append(badge);
   }
   return name;
@@ -626,6 +642,8 @@ function render() {
   if (query.family === "all") query.ranking = "public";
   $("ranking").value = query.ranking;
   mipOptions.hidden = !showBounds();
+  cvFilter.hidden = query.family !== "cvrp" && query.family !== "all";
+  if (cvFilter.hidden && query.status === cvFilter.value) query.status = "all";
   if (!showBounds() && mipFilters[query.status]) query.status = $("status").value = "all";
   const exact = query.status === "mip-exact";
   exactFilter.hidden = !showBounds() || !exactCount;
@@ -641,6 +659,7 @@ function render() {
   const [which, target] = query.status.split("-");
   const matches = rows.filter(r => {
     if ((query.family !== "all" && query.family !== r.family) || !r.name.toLowerCase().includes(keyword)) return false;
+    if (query.status === cvFilter.value) return !!r.cvrplibCollection;
     if (which === "mip") return progressFor(r) && mipFilters[query.status][1](progressFor(r), r);
     return which === "all" || (hasBreakthrough(r) && r[which + "Relation"] === target);
   });
