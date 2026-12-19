@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://8.133.236.211/v1/; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Closes 146 of 208 Open MIPLIB Instances, Surpassing 70% | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"><script defer src="../analytics.js"></script></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="evolveor-closes-146-of-208-open-miplib-instances-surpassing-70">EvolveOR Closes 146 of 208 Open MIPLIB Instances, Surpassing 70%</h1>
+<p><strong>December 19, 2026</strong></p>
+<blockquote><p>EvolveOR has now closed <strong>146 of 208 open MIPLIB instances (70.19%)</strong>, adding five exact optimality proofs and strengthening the lower bounds on five additional instances.</p></blockquote>
+<h2 id="beyond-70-five-new-exact-optima">Beyond 70% — Five New Exact Optima</h2>
+<p>Just one day after crossing the two-thirds mark, EvolveOR has surpassed <strong>70% closure</strong> on the MIPLIB benchmark.</p>
+<p>All five newly closed instances achieved <strong>exact equality between their primal and dual bounds</strong>. In each case, EvolveOR already had a feasible solution. The remaining challenge was to prove that no better solution could exist.</p>
+<ul>
+<li><strong><code>supportcase22</code></strong> — Raised the certified lower bound from <strong>3 to 110</strong>, eliminating the entire remaining gap.</li>
+<li><strong><code>graphdraw-grafo2</code></strong> — Advanced the lower bound from <strong>66,832.5 to 67,378.5</strong>, establishing the global optimality of the existing layout.</li>
+<li><strong><code>rmine11</code>, <code>rmine13</code> and <code>rmine15</code></strong> — Established exact optimality across three related mining optimization instances.</li>
+</ul>
+<p>The cumulative 146 closures now comprise <strong>120 exact optima, 22 certified relative gaps below 10⁻⁶ and 4 proofs of infeasibility</strong>.</p>
+<h2 id="how-57750-branches-settled-graphdraw-grafo2">How 57,750 Branches Settled <code>graphdraw-grafo2</code></h2>
+<p>Could rearranging 67 rectangles produce a layout costing less than 67,378.5?</p>
+<p>EvolveOR decomposed the layout problem into <strong>57,750 branches</strong> based on the relative positions of three key vertices. Dynamic programming and geometric lower bounds narrowed the remaining search to 591 unresolved endpoints.</p>
+<p>A further 596 conditional certificates covered every remaining endpoint, raising the global lower bound to <strong>67,378.5</strong> and proving exact optimality.</p>
+<p>Across the three <code>rmine</code> instances, EvolveOR used a different approach. It decomposed the extraction schedule by period, enumerated <strong>605,587 candidate states</strong> in total and combined them through a shortest-path formulation to establish matching global lower bounds.</p>
+<h2 id="stronger-bounds-on-five-more-open-instances">Stronger Bounds on Five More Open Instances</h2>
+<p>Beyond the five closures, EvolveOR strengthened lower bounds on another five instances.</p>
+<p>The largest numerical advance came on <strong><code>dlr1</code></strong>, where the certified lower bound rose from <strong>358,758.76 to 2,686,745.24</strong>. A newly verified zero-tolerance feasible solution brought the relative optimality gap down to <strong>0.7872%</strong>.</p>
+<p>On <strong><code>rwth-timetable</code></strong>, the lower bound increased by more than <strong>214,000</strong>, eliminating <strong>79.35%</strong> of the previous absolute optimality gap.</p>
+<p>Across all 208 MIPLIB instances, EvolveOR has now improved the initial lower bound on <strong>188 instances (90.38%)</strong>.</p>
+<hr>
+<h2 id="appendix-a">Appendix A — Five Newly Closed Instances</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-a">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Lower Bound</th><th scope="col">Proven Optimal Value</th><th scope="col">Final Gap</th></tr></thead>
+<tbody>
+<tr><td><code>supportcase22</code></td><td>3</td><td>110</td><td><strong>0</strong></td></tr>
+<tr><td><code>graphdraw-grafo2</code></td><td>66,832.5</td><td>67,378.5</td><td><strong>0</strong></td></tr>
+<tr><td><code>rmine11</code></td><td>−2,509.320110</td><td>−2,508.404144</td><td><strong>0</strong></td></tr>
+<tr><td><code>rmine13</code></td><td>−3,496.424655</td><td>−3,495.434776</td><td><strong>0</strong></td></tr>
+<tr><td><code>rmine15</code></td><td>−5,024.884492</td><td>−5,019.008560</td><td><strong>0</strong></td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B — Five Additional Lower-Bound Improvements</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-b">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous Lower Bound</th><th scope="col">New Lower Bound</th><th scope="col">Feasible Upper Bound</th><th scope="col">Relative Gap</th></tr></thead>
+<tbody>
+<tr><td><code>dlr1</code></td><td>358,758.764959</td><td>2,686,745.240283</td><td>2,708,064.136991</td><td>0.7872%</td></tr>
+<tr><td><code>rwth-timetable</code></td><td>501,000</td><td>715,084.223332</td><td>770,804</td><td>7.2288%</td></tr>
+<tr><td><code>lr2-22dr3-333vc4v17a-t60</code></td><td>−37,027.712936</td><td>−30,971.109367</td><td>−27,926.197940</td><td>10.9034%</td></tr>
+<tr><td><code>t1717</code></td><td>137,317</td><td>137,421</td><td>151,853</td><td>9.5039%</td></tr>
+<tr><td><code>set3-16</code></td><td>50,855.347254</td><td>53,408.550876</td><td>134,040.409752</td><td>60.1549%</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All instances are minimization problems. Objective values are displayed to at most six decimal places. Optimality and relative gaps are determined using the underlying unrounded values. All five newly closed instances have exactly matching primal and dual bounds.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
