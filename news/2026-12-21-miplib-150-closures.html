@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://8.133.236.211/v1/; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Closes 150 of 208 Open MIPLIB Instances | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"><script defer src="../analytics.js"></script></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="evolveor-closes-150-of-208-open-miplib-instances">EvolveOR Closes 150 of 208 Open MIPLIB Instances</h1>
+<p><strong>December 21, 2026</strong></p>
+<blockquote><p><strong>Highlights</strong> — EvolveOR has reached a new milestone, closing <strong>150 of 208 open MIPLIB instances (72.12%)</strong>. Since our December 19 update, four additional instances have been closed, global lower bounds have improved on <strong>36 instances</strong>, and feasible upper bounds have tightened on <strong>seven</strong>.</p></blockquote>
+<h2 id="150-closed-58-to-go">150 Closed, 58 to Go</h2>
+<p>Four more instances have joined the closed set — <code>kottenpark09</code>, <code>ns1690781</code>, <code>ger50-17-ptp-pop-3t</code>, and <code>rfds-4-days</code>.</p>
+<p>Of the 150 closed instances, <strong>121 have exactly matching primal and dual bounds</strong>, 25 have certified relative gaps below 10⁻⁶, and four have been proven infeasible.</p>
+<p>EvolveOR has now improved the initial lower bounds on <strong>190 of 208 instances (91.35%)</strong>, leaving just 18 instances without a dual-bound improvement.</p>
+<h2 id="tightening-both-sides-of-the-gap">Tightening Both Sides of the Gap</h2>
+<p>Progress continued across the remaining open instances, with several notable improvements.</p>
+<ul>
+<li><strong><code>snp-04-052-052</code></strong> — reduced the feasible objective by <strong>5,248.91</strong> while raising the lower bound by <strong>4,028.48</strong>.</li>
+<li><strong><code>snp-10-052-052</code></strong> — improved the upper and lower bounds by <strong>4,908.01</strong> and <strong>4,482.38</strong>, respectively.</li>
+<li><strong><code>rwth-timetable</code></strong> — raised the lower bound from <strong>715,084.22 to 744,669.30</strong>, cutting the relative optimality gap from <strong>7.23% to 3.39%</strong>.</li>
+<li><strong><code>r4l4-02-tree-bounds-50</code></strong> — strengthened the certified lower bound by <strong>438,610</strong>.</li>
+</ul>
+<p>Across all four benchmarks, EvolveOR continues to hold <strong>258 breakthroughs over package BKS</strong>.</p>
+<h2 id="how-the-gap-was-closed">How the Gap Was Closed</h2>
+<h3 id="kottenpark09-proving-an-exact-optimum-of-250"><code>kottenpark09</code> — Proving an Exact Optimum of 250</h3>
+<p>With nearly <strong>2.9 million integer variables</strong> and over 325,000 constraints, this school timetabling instance began the reporting period with a feasible objective of 370 and a lower bound of 180.</p>
+<p>EvolveOR found a feasible timetable costing <strong>250</strong>. The key to proving its optimality was a discrete property of a reformulated objective.</p>
+<p>By combining calendar constraints with a parity inequality and rounding the remaining cost coefficients down to multiples of ten, EvolveOR constructed a relaxed objective that could never exceed the original cost. A certified lower bound of <strong>244.999998955</strong> was then established for this objective.</p>
+<p>Every attainable integer solution under the modified objective must have a cost divisible by ten. The smallest possible value above the certified bound is therefore <strong>250</strong> — exactly matching the feasible timetable.</p>
+<h3 id="rfds-4-days-the-150th-closure"><code>rfds-4-days</code> — The 150th Closure</h3>
+<p>The 150th closure came from strengthening the mathematical proof behind an existing flight schedule.</p>
+<p>EvolveOR exploited the relationship between passenger demand and aircraft seating capacity to derive additional inequalities. The resulting proof tightened <strong>25,257 variable domains</strong> and verified <strong>4,063 terminal branches</strong>.</p>
+<p>The global lower bound rose from −1,130,120.850005 to −1,129,916.752224, bringing it within <strong>0.89</strong> of the existing feasible objective of −1,129,915.8648.</p>
+<p>The resulting relative gap of <strong>7.85 × 10⁻⁷</strong> secured EvolveOR's 150th closure.</p>
+<hr>
+<h2 id="appendix-a">Appendix A. Newly Closed Instances (4)</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-a">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous LB</th><th scope="col">New LB</th><th scope="col">Previous UB</th><th scope="col">New UB</th><th scope="col">Relative Gap</th></tr></thead>
+<tbody>
+<tr><td><code>kottenpark09</code></td><td>180</td><td><strong>250</strong></td><td>370</td><td><strong>250</strong></td><td><strong>0</strong></td></tr>
+<tr><td><code>ns1690781</code></td><td>−930.649999</td><td>−929.711499</td><td>−929.710622</td><td>−929.710622</td><td>9.43 × 10⁻⁷</td></tr>
+<tr><td><code>ger50-17-ptp-pop-3t</code></td><td>5,217</td><td>5,219.4388</td><td>5,219.444</td><td>5,219.444</td><td>9.96 × 10⁻⁷</td></tr>
+<tr><td><code>rfds-4-days</code></td><td>−1,130,120.850005</td><td>−1,129,916.752224</td><td>−1,129,915.8648</td><td>−1,129,915.8648</td><td>7.85 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<h2 id="appendix-b">Appendix B. Additional Primal and Dual Improvements (6)</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-b">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous LB</th><th scope="col">New LB</th><th scope="col">Previous UB</th><th scope="col">New UB</th></tr></thead>
+<tbody>
+<tr><td><code>rmine25</code></td><td>−15,569.034538</td><td>−15,568.1</td><td>−15,543.188498</td><td>−15,543.191438</td></tr>
+<tr><td><code>sct1</code></td><td>−199.979928</td><td>−199.62</td><td>−188.253442</td><td>−188.265944</td></tr>
+<tr><td><code>snp-04-052-052</code></td><td>880,600,163.523510</td><td>880,604,192.001630</td><td>880,645,323.695423</td><td>880,640,074.786104</td></tr>
+<tr><td><code>snp-10-052-052</code></td><td>6,058,312,764.404588</td><td>6,058,317,246.783045</td><td>6,058,404,364.992254</td><td>6,058,399,456.984967</td></tr>
+<tr><td><code>tpl-tub-ws1617</code></td><td>121,025</td><td>121,026</td><td>121,064</td><td>121,063</td></tr>
+<tr><td><code>z26</code></td><td>−1,225</td><td>−1,224</td><td>−1,201</td><td>−1,204</td></tr>
+</tbody></table></div>
+<h2 id="appendix-c">Appendix C. Additional Dual-Bound Improvements (26)</h2>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="appendix-c">
+<table><thead><tr><th scope="col">Instance</th><th scope="col">Previous LB</th><th scope="col">New LB</th></tr></thead>
+<tbody>
+<tr><td><code>core4872-1529</code></td><td>1,515</td><td>1,516</td></tr>
+<tr><td><code>dano3mip</code></td><td>602.75</td><td>603.145833</td></tr>
+<tr><td><code>dc1l</code></td><td>1,750,147.743545</td><td>1,750,280</td></tr>
+<tr><td><code>ivu06</code></td><td>135.962972</td><td>135.976329</td></tr>
+<tr><td><code>ivu06-big</code></td><td>135.478645</td><td>135.486645</td></tr>
+<tr><td><code>ivu59</code></td><td>886.56</td><td>886.8</td></tr>
+<tr><td><code>lr1dr04vc05v17a-t360</code></td><td>248,021.359333</td><td>248,031.133731</td></tr>
+<tr><td><code>lr1dr12vc10v70b-t360</code></td><td>986,664.812908</td><td>986,816.689948</td></tr>
+<tr><td><code>n3700</code></td><td>1,170,688</td><td>1,171,288</td></tr>
+<tr><td><code>n3705</code></td><td>1,160,022</td><td>1,164,150</td></tr>
+<tr><td><code>n3707</code></td><td>1,139,205</td><td>1,141,800</td></tr>
+<tr><td><code>n3709</code></td><td>1,161,265</td><td>1,163,650</td></tr>
+<tr><td><code>n370b</code></td><td>1,176,944</td><td>1,177,994</td></tr>
+<tr><td><code>neos-1420546</code></td><td>22,767.531517</td><td>22,796.772498</td></tr>
+<tr><td><code>neos-848198</code></td><td>50,096</td><td>50,126</td></tr>
+<tr><td><code>nsr8k</code></td><td>17,510,003.265685</td><td>17,530,249.771651</td></tr>
+<tr><td><code>r4l4-02-tree-bounds-50</code></td><td>487,093,738</td><td>487,532,348</td></tr>
+<tr><td><code>rwth-timetable</code></td><td>715,084.223332</td><td>744,669.301216</td></tr>
+<tr><td><code>s82</code></td><td>−33.816725</td><td>−33.813094</td></tr>
+<tr><td><code>scpl4</code></td><td>218</td><td>219</td></tr>
+<tr><td><code>scpm1</code></td><td>420</td><td>421</td></tr>
+<tr><td><code>seqsolve3short4288excess384</code></td><td>−40,383</td><td>−40,376</td></tr>
+<tr><td><code>siena1</code></td><td>10,185,595.720009</td><td>10,186,800</td></tr>
+<tr><td><code>supportcase39</code></td><td>−1,085,223.431398</td><td>−1,085,145</td></tr>
+<tr><td><code>t1717</code></td><td>137,421</td><td>137,520</td></tr>
+<tr><td><code>t1722</code></td><td>102,750</td><td>103,000</td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All instances above are minimization problems. LB and UB denote certified global lower bounds and strictly feasible upper bounds, respectively. Improvements are measured against the December 19 reporting snapshot. The updated upper bound for <code>z26</code> incorporates MIPLIB's publicly available solution No. 12. Numerical values are rounded for display. Closure decisions use the full-precision verified bounds.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
