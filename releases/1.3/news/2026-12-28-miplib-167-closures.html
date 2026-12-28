@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://8.133.236.211/v1/; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'">
+<title>EvolveOR Breaks the 80% Barrier with 17 New MIPLIB Closures in One Week | EvolveOR</title>
+<link rel="stylesheet" href="../style.css"><script defer src="../analytics.js"></script></head><body>
+<a class="skip" href="#report">Skip to report</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="EvolveOR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>Evolve<span>OR</span></b></a><span class="brand-divider"></span><div class="partners" role="group" aria-label="Joint laboratory partners"><a href="https://www.nju.edu.cn/en/" aria-label="Nanjing University" target="_blank" rel="noopener noreferrer"><img class="nju-logo" src="../nju-logo.png" alt="Nanjing University" width="829" height="203"></a><span aria-hidden="true">×</span><a href="https://www.antgroup.com/en" aria-label="Ant Group" target="_blank" rel="noopener noreferrer"><img class="ant-logo" src="../ant-logo.png" alt="Ant Group" width="256" height="80"></a></div><span class="report-release">V1.3</span></div></header>
+<main class="wrap report-main"><a class="report-back" href="../index.html#news">← Back to News</a>
+<article class="news-article" id="report">
+<h1 id="miplib-167-closures">EvolveOR Breaks the 80% Barrier with 17 New MIPLIB Closures in One Week</h1>
+<p><strong>December 28, 2026</strong></p>
+<blockquote><p><strong>Highlights</strong> — EvolveOR has now closed <strong>167 of 208 open MIPLIB instances (80.29%)</strong>. Over the past week, we closed 17 additional instances, strengthened 29 global lower bounds, and improved three feasible upper bounds.</p></blockquote>
+<h2 id="17-closed-in-seven-days-41-to-go">17 Closed in Seven Days, 41 to Go</h2>
+<p>Just one week after reaching 150 closures, EvolveOR has resolved <strong>29.3% of the remaining open instances</strong>, establishing ten new exact optima and bringing seven additional instances below a certified relative gap of 10⁻⁶.</p>
+<p>The 167 closed instances now include <strong>131 exact optima, 32 certified near-zero gaps, and four infeasibility proofs</strong>. Global lower bounds have improved on <strong>195 of 208 instances (93.75%)</strong>.</p>
+<h2 id="closing-gaps-of-over-60">Closing Gaps of Over 60%</h2>
+<p>Two of this week's most significant advances came on instances with exceptionally large optimality gaps.</p>
+<ul>
+<li><strong><code>set3-09</code></strong> — Raised the lower bound from 67,785.27 to 176,496.98, reducing the relative gap from <strong>61.59% to below 0.0001%</strong>.</li>
+<li><strong><code>set3-16</code></strong> — Raised the lower bound from 53,408.55 to 134,040.30, reducing the relative gap from <strong>60.15% to below 0.0001%</strong>.</li>
+<li><strong><code>shipsched</code></strong> — Nearly doubled the lower bound from 58,550 to <strong>111,920</strong>, establishing the exact optimum.</li>
+</ul>
+<h2 id="one-proof-two-closures">One Proof, Two Closures</h2>
+<p>On <code>bley_xs1</code>, EvolveOR combined 39,580 globally valid cuts with variable fixing and integer search to establish a certified lower bound of <strong>3,855,892.02</strong>.</p>
+<p>EvolveOR then identified that its counterpart, <code>bley_xs1noM</code>, tightens 883 variable bounds while preserving the underlying constraints and objective. This structural relationship allowed the same lower-bound certificate to apply to both models.</p>
+<p>With independently verified feasible solutions of 3,855,895.86, <strong>a single certificate secured two closures</strong>.</p>
+<hr>
+<h2 id="appendix">Appendix. This Week’s MIPLIB Updates</h2>
+<div class="scope-table" role="region" aria-labelledby="appendix" tabindex="0"><table>
+<thead><tr><th scope="col">Category</th><th scope="col">Count</th><th scope="col">Instances</th></tr></thead>
+<tbody>
+<tr><td>Exact optimality</td><td><strong>10</strong></td><td><code>n3700</code>, <code>n3705</code>, <code>n3707</code>, <code>n3709</code>, <code>n370b</code>, <code>neos-1420546</code>, <code>neos-5041822-cockle</code>, <code>s82</code>, <code>shipsched</code>, <code>tokyometro</code></td></tr>
+<tr><td>Certified gap<br>below 10⁻⁶</td><td><strong>7</strong></td><td><code>bley_xs1</code>, <code>bley_xs1noM</code>, <code>dlr1</code>, <code>ds-big</code>, <code>set3-09</code>, <code>set3-16</code>, <code>supportcase39</code></td></tr>
+<tr><td>Additional bound<br>improvements</td><td><strong>12</strong></td><td><code>dc1l</code>, <code>ivu06</code>, <code>ivu06-big</code>, <code>lr1dr12vc10v70b-t360</code>, <code>neos-5151569-mologa</code>, <code>neos-848198</code>, <code>rmine25</code>, <code>scpn2</code>, <code>siena1</code>, <code>splan1</code>, <code>t1717</code>, <code>tpl-tub-ws1617</code></td></tr>
+</tbody></table></div>
+<p class="report-note"><em>All 29 instances recorded stronger global lower bounds. Three also achieved better feasible solutions — <code>dlr1</code>, <code>lr1dr12vc10v70b-t360</code>, and <code>rmine25</code>.</em></p>
+</article></main>
+<footer><div class="wrap"><b>EvolveOR</b><span>Nanjing University × Ant Group Joint Laboratory</span></div></footer>
+</body></html>
